@@ -19,11 +19,11 @@ team's own names, and the team captures it.
 
 ## The six tests and their evidence
 
-| Test | Document | Evidence here | Evidence to produce |
+| Test | Document | In the repository | To capture |
 | --- | --- | --- | --- |
-| 1 Source | `docs/tests/01-source-test.md` | the saved response body | `evidence/source-test-queue.png`, `evidence/source-test-provenance.png` |
+| 1 Source | `docs/tests/01-source-test.md` | the saved response body; the queue count and provenance view are the NiFi screenshot, to capture | `evidence/source-test-queue.png`, `evidence/source-test-provenance.png` |
 | 2 Filter | `docs/tests/02-filter-test.md` | 14 passing tests | `evidence/filter-test-real.png`, `evidence/filter-test-mixed.png` |
-| 3 Kafka | `docs/tests/03-kafka-test.md` | topic, producer and consumer output | `evidence/kafka-consumer.png` |
+| 3 Kafka | `docs/tests/03-kafka-test.md` | the topic, producer and consumer output; the proof that NiFi published is the canvas screenshot, to capture | `evidence/kafka-consumer.png` |
 | 4 End to end | `docs/tests/04-end-to-end-test.md` | the printed rows in `evidence/phase2-evidence.md` | `evidence/end-to-end-console.png` |
 | 5 Restart | `docs/tests/05-restart-test.md` | run 1 and run 2, same checkpoint | `evidence/restart-run2.png` |
 | 6 Back pressure | `docs/tests/06-back-pressure-test.md` | none yet | `evidence/back-pressure-queue.png` and the two others listed there |
