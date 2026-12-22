@@ -61,14 +61,13 @@ evidence/                      the recorded outputs of the tests
    which is the same as:
    ```
    spark-submit --master 'local[*]' \
-     --packages org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.1 \
+     --packages org.apache.spark:spark-sql-kafka-0-10_2.12:3.2.4 \
      spark/flights_stream.py --starting-offsets earliest --output-mode update --pretty
    ```
    `earliest` replays the topic so the test is repeatable, `latest` reads only new data for the live demo.
    `append` prints a window only after the ten minute watermark has passed it, which is the behaviour the
-   course document describes; `update` prints partial windows as they change and is easier to show. Spark 3.5.x
-   lists Java 8, 11 and 17 as supported runtimes, so when JDK 21 is the only JDK on the machine, start
-   `spark-submit` with `JAVA_HOME` pointing at a JDK 17, or add the `--add-opens` flags from `docs/spark-job.md`.
+   course document describes; `update` prints partial windows as they change and is easier to show. Spark runs on
+   JDK 1.8 here, so `JAVA_HOME` must point at it when this command runs, not at NiFi's JDK 21.
 6. **Offline demo.** Stop `InvokeHTTP`, start `GetFile` with the saved response in its input folder. It joins
    the flow before the snapshot time is read, so nothing after that point changes.
 7. **Tests.** `docs/tests/01-source-test.md` to `05-restart-test.md`, and
@@ -81,7 +80,7 @@ evidence/                      the recorded outputs of the tests
 | The OpenSky response | the body is saved unchanged in `data/fallback/`, with its URL and counts |
 | The filter rules and their tests | 14 tests, output in `evidence/` |
 | The Kafka topic, the producer and the consumer | Kafka 3.9.0, output in `evidence/` |
-| The Spark job over the topic | Spark 3.5.1, four messages in and three rows out, output in `evidence/phase2-evidence.md` |
+| The Spark job over the topic | Spark 3.2.4, four messages in and three rows out, output in `evidence/phase2-evidence.md` |
 | The restart test, same checkpoint | the second start printed only the new window |
 | The NiFi template | written against the NiFi 1.28.1 template format and checked structurally, **not import tested**; `nifi/REBUILD.md` rebuilds the same flow by hand |
 | Canvas, queue and controller service screenshots | **captured by the team** on a machine with NiFi running; the exact screenshots are listed in `docs/tests/` |
