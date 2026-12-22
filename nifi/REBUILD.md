@@ -193,7 +193,7 @@ message arrived is the console consumer, not another processor. `failure` goes t
 | Scheduling Strategy | Timer driven |
 
 `Keep Source File` is true so the same saved response can be replayed as often as the test needs. Point
-`Input Directory` at a folder outside the repository, copy `data/fallback/opensky-states-20261222T054807Z.json`
+`Input Directory` at a folder outside the repository, copy `data/fallback/opensky-states-sample.json`
 into it, stop `InvokeHTTP`, start `GetFile`. Relationship `success` goes to `SplitJson`, `failure` to
 `FAILURE`.
 
