@@ -1,13 +1,20 @@
 # The Spark job: design decisions
 
-`spark/flights_stream.py`, Spark 3.5.1, PySpark, `local[*]`. This file explains each decision in the job, so
+`spark/flights_stream.py`, Spark 3.2.4 on Scala 2.12, PySpark, `local[*]`. This file explains each decision in the job, so
 the person answering questions about it does not have to read the code line by line.
 
 ## The JDK
 
-NiFi 1.28.1 runs on JDK 21, as the course document requires. Spark 3.5.x lists Java 8, 11 and 17 as supported
-runtimes, so the job is started with `JAVA_HOME` pointing at a JDK 17 when JDK 21 is the only JDK installed. If
-only JDK 21 is available, add these options and test them rather than assuming them:
+Two JDKs, and `JAVA_HOME` decides which one runs which component.
+
+- **NiFi 1.28.1 runs on JDK 21.** The project sheet requires it, with `JAVA_HOME` pointing at the JDK 21.
+- **Spark 3.2.4 runs on JDK 1.8.** That is the course environment (JDK 1.8.0_202, Spark 3.2.4, Hadoop 2.7.7,
+  Python 3.10.11), and Spark 3.2.x lists Java 8 and 11 as its supported runtimes.
+
+So start NiFi from a shell with `JAVA_HOME` on the JDK 21, and run `spark-submit` from a shell with `JAVA_HOME`
+on the JDK 1.8. On Windows this is the step that goes wrong quietly: a system wide `JAVA_HOME` left on JDK 21
+makes Spark fail with an error that does not mention Java. If Spark has to run on a newer JDK, these options
+are the usual workaround, and they are to be tested rather than assumed:
 
 ```
 --conf "spark.driver.extraJavaOptions=--add-opens=java.base/sun.nio.ch=ALL-UNNAMED --add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED"

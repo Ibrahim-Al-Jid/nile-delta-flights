@@ -23,9 +23,10 @@ up without asking anyone.
 | Java | JDK 21 with `JAVA_HOME` set, for NiFi |
 | Apache NiFi | 1.28.1 |
 | Apache Kafka | one local broker, version chosen by the team and written down (this plan assumes 3.9.0) |
-| Apache Spark | `local[*]`, 3.5.1 on Scala 2.12, the combination in the course document's example |
-| Spark Kafka connector | `org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.1` |
-| Python | Python 3, PySpark script |
+| Apache Spark | `local[*]`, 3.2.4 on Scala 2.12, the Spark of the course environment |
+| Spark Kafka connector | `org.apache.spark:spark-sql-kafka-0-10_2.12:3.2.4` |
+| Python | 3.10.11, PySpark script |
+| Hadoop | 2.7.7, the Hadoop of the course environment |
 | Final output | the console |
 
 The course document leaves the Kafka version cell and the Spark version cell blank and only fixes JDK 21
@@ -203,10 +204,12 @@ this phase the console output is the product, and the end-to-end and restart tes
 
 ### Steps, in order
 
-1. **Point Spark at a supported Java.** NiFi runs on JDK 21, as the course document requires, but Spark 3.5.x
-   lists Java 8, 11 and 17 as supported runtimes. Install a JDK 17 next to it and start `spark-submit` with
-   `JAVA_HOME` pointing at the JDK 17. If only JDK 21 is available on the machine, add these options and
-   expect to test them rather than assume them:
+1. **Point Spark at JDK 1.8, and NiFi at JDK 21.** Two JDKs on one machine, on purpose: the project sheet
+   requires JDK 21 for NiFi 1.28.1 with `JAVA_HOME` set, and the course environment for Spark is JDK 1.8.0_202
+   with Spark 3.2.4. Start `spark-submit` from a shell whose `JAVA_HOME` points at the JDK 1.8, and start NiFi
+   from one whose `JAVA_HOME` points at the JDK 21. On Windows, set it per shell rather than system wide, or the
+   second component you start will pick up the wrong one. If Spark is started on a newer JDK and fails, these
+   options are the usual workaround, and they are to be tested rather than assumed:
    `--conf "spark.driver.extraJavaOptions=--add-opens=java.base/sun.nio.ch=ALL-UNNAMED --add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED"`.
    Check this before writing any streaming code: a version mismatch here looks like a broken script.
 2. **Warm the connector dependency once.** Run `spark-submit` with the `--packages` option while the machine
@@ -267,7 +270,7 @@ this phase the console output is the product, and the end-to-end and restart tes
 7. **Record the spark-submit line exactly as it ran**, including the `--packages` value:
    ```
    spark-submit --master 'local[*]' \
-     --packages org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.1 \
+     --packages org.apache.spark:spark-sql-kafka-0-10_2.12:3.2.4 \
      flights_stream.py --bootstrap-servers localhost:9092 --topic flights-egypt \
      --starting-offsets earliest --checkpoint ./checkpoint/flights-egypt
    ```

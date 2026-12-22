@@ -7,12 +7,12 @@
 #   OFFSETS=latest ./scripts/run-spark.sh       # live demo, only new messages
 #   CHECKPOINT=./checkpoint/live ./scripts/run-spark.sh
 #
-# Spark 3.5.1 on Scala 2.12, the combination in the course document's example. The connector version must
+# Spark 3.2.4 on Scala 2.12, the Spark version of the course environment. The connector version must
 # match the Spark version exactly, and the Scala suffix must match the Spark build.
 
 set -euo pipefail
 
-SPARK_VERSION="${SPARK_VERSION:-3.5.1}"
+SPARK_VERSION="${SPARK_VERSION:-3.2.4}"
 SCALA_VERSION="${SCALA_VERSION:-2.12}"
 PACKAGE="org.apache.spark:spark-sql-kafka-0-10_${SCALA_VERSION}:${SPARK_VERSION}"
 
