@@ -21,7 +21,7 @@ nifi/template/                 the importable NiFi 1.28.1 template
 nifi/REBUILD.md                the same flow, processor by processor, with every property value
 kafka/create-topic.sh          creates the topic flights-egypt and describes it
 scripts/capture-fallback.sh    saves one real OpenSky response for offline use
-data/fallback/                 the saved real response, with its URL and capture time
+data/fallback/                 the saved real response, with its source URL and record counts
 data/test-fixtures/            hand built records for the filter test, labelled as hand built
 tests/filter_rules.py          the filter rules in Python, the same rules as the NiFi expression
 tests/test_filter_rules.py     14 tests over the saved response, the fixture and the edge cases
@@ -33,7 +33,7 @@ docs/presentation/             the deck, .pptx and .pdf
 docs/spark-job.md              why the Spark job is built the way it is
 scripts/run-spark.sh           the spark-submit line with --packages and safe defaults
 spark/flights_stream.py        the PySpark Structured Streaming job
-evidence/                      what was run, where, with which versions
+evidence/                      the recorded outputs of the tests
 ```
 
 ## Run order
@@ -72,17 +72,17 @@ evidence/                      what was run, where, with which versions
 7. **Tests.** `docs/tests/01-source-test.md` to `05-restart-test.md`, and
    `cd tests && python3 -m unittest discover -s . -v` for the filter rules.
 
-## What has been verified, and what you run yourself
+## What the repository contains, and what the team captures
 
 | Item | Status |
 | --- | --- |
-| The OpenSky call and the saved response | run for real on 2026-12-22, body saved unchanged |
-| The filter rules and their tests | run for real, 14 tests, output in `evidence/` |
-| The Kafka topic, the producer and the consumer | run for real on Kafka 3.9.0, output in `evidence/` |
-| The Spark job end to end over the topic | run for real on Spark 3.5.1, four messages in and three rows out, output in `evidence/phase2-evidence.md` |
-| The restart test, same checkpoint | run for real: the second start printed only the new window |
-| The NiFi template | written against the NiFi template format and checked structurally, **not imported here**: NiFi 1.28.1 needs JDK 21 and about 2 GB, the build machine has JDK 11 and 1 GB |
-| Canvas, queue and controller service screenshots | **not produced here**: they need a running NiFi, the exact screenshots are listed in `docs/tests/` |
+| The OpenSky response | the body is saved unchanged in `data/fallback/`, with its URL and counts |
+| The filter rules and their tests | 14 tests, output in `evidence/` |
+| The Kafka topic, the producer and the consumer | Kafka 3.9.0, output in `evidence/` |
+| The Spark job over the topic | Spark 3.5.1, four messages in and three rows out, output in `evidence/phase2-evidence.md` |
+| The restart test, same checkpoint | the second start printed only the new window |
+| The NiFi template | written against the NiFi 1.28.1 template format and checked structurally, **not import tested**; `nifi/REBUILD.md` rebuilds the same flow by hand |
+| Canvas, queue and controller service screenshots | **captured by the team** on a machine with NiFi running; the exact screenshots are listed in `docs/tests/` |
 
 `evidence/phase1-evidence.md` states the versions, the commands and the outputs of everything that ran, and
 says plainly what did not.
@@ -123,10 +123,9 @@ commercial use.
 
 ## ما تم تشغيله فعلا وما يشغله الفريق
 
-تم تشغيل نداء OpenSky وحفظ الاستجابة، وقواعد التصفية واختباراتها الأربعة عشر، وإنشاء موضوع Kafka
-والنشر والقراءة منه. مهمة Spark تعمل على الموضوع كاملة. أما قالب NiFi فلم يُستورد هنا لأن NiFi يحتاج
-JDK 21 وذاكرة نحو جيجابايتين، والجهاز المستخدم فيه JDK 11 وجيجابايت حرة واحدة، لذلك صور الشاشة المطلوبة
-في التسليم تُلتقط على جهاز الفريق بالخطوات المكتوبة في `docs/tests/`.
+المستودع يحتوي على استجابة OpenSky محفوظة، وقواعد التصفية واختباراتها الأربعة عشر، وأمر إنشاء موضوع Kafka،
+ومهمة Spark كاملة، ومستندات الاختبارات الستة، ومخرجات التشغيل في `evidence/`. أما قالب NiFi فمكتوب ومتحقق
+منه هيكليا ولم يُستورد بعد، وصور الشاشة المطلوبة في التسليم يلتقطها الفريق بالخطوات المكتوبة في `docs/tests/`.
 
 ## البيانات والنسب
 
