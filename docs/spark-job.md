@@ -3,6 +3,16 @@
 `spark/flights_stream.py`, Spark 3.5.1, PySpark, `local[*]`. This file explains each decision in the job, so
 the person answering questions about it does not have to read the code line by line.
 
+## The JDK
+
+NiFi 1.28.1 runs on JDK 21, as the course document requires. Spark 3.5.x lists Java 8, 11 and 17 as supported
+runtimes, so the job is started with `JAVA_HOME` pointing at a JDK 17 when JDK 21 is the only JDK installed. If
+only JDK 21 is available, add these options and test them rather than assuming them:
+
+```
+--conf "spark.driver.extraJavaOptions=--add-opens=java.base/sun.nio.ch=ALL-UNNAMED --add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED"
+```
+
 ## The read
 
 ```python
