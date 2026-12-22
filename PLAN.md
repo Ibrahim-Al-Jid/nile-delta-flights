@@ -144,7 +144,9 @@ how many were kept and how many were dropped.
    Count the printed lines and compare with the `keep` count in NiFi. They must be equal.
 8. **Build the fallback variant of the flow** and keep it as a second, parallel path in the same canvas:
    `GetFile` (Input Directory pointing at the capture folder, `Keep Source File` true) into the same
-   `SplitJson` and everything after it. Stop `InvokeHTTP` and start `GetFile` when the live source is
+   `EvaluateJsonPath` that sets `snapshot_time`, and everything after it. Joining there, and not after the
+   split, is what gives a replayed record its event time: without it `snapshot_time` would be empty, Spark
+   would have no event time, the watermark would drop every row and the console would print nothing. Stop `InvokeHTTP` and start `GetFile` when the live source is
    unavailable. Nothing after `SplitJson` changes, which is the property the course document requires of a
    fallback.
 
