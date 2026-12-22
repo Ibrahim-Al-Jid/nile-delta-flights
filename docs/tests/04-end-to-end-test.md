@@ -33,12 +33,12 @@ as well to see an average over more than one record for the same country.
 3. Put the saved response in the `GetFile` input folder, stop `InvokeHTTP`, start `GetFile`.
 4. Start the console consumer and count the lines.
 5. Run the job:
-   `spark-submit --packages org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.1 spark/flights_stream.py --starting-offsets earliest --output-mode update --pretty`
+   `spark-submit --packages org.apache.spark:spark-sql-kafka-0-10_2.12:3.2.4 spark/flights_stream.py --starting-offsets earliest --output-mode update --pretty`
 6. Compare every number with the table above.
 
 ## What the repository shows
 
-Kafka 3.9.0 and Spark 3.5.1: four messages produced (the three above plus one grounded record), the job
+Kafka 3.9.0 and Spark 3.2.4: four messages produced (the three above plus one grounded record), the job
 printed batch 0 with three rows and the window 2026-12-22 05:35:00, and the grounded record did not appear.
 Output in `evidence/phase2-evidence.md`.
 
