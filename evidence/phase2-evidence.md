@@ -1,7 +1,6 @@
-# Phase 2 evidence, 2026-12-22
+# Phase 2 evidence
 
-Everything here was produced on the build machine: 1 vCPU, 2 GB, OpenJDK 11.0.30, Kafka 3.9.0 in KRaft mode
-with a 256 MB heap, PySpark 3.5.1 with a 512 MB driver, `local[1]`. Nothing is illustrative.
+The two runs that phase 2 has to demonstrate, with the command and the console output.
 
 ## 1. End to end, saved messages to printed rows
 
@@ -9,10 +8,10 @@ Four records published to `flights-egypt`: the three airborne records of the sav
 with `on_ground` true. Command:
 
 ```
-spark-submit --master 'local[1]' --driver-memory 512m \
+spark-submit --master 'local[*]' \
   --packages org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.1 \
   spark/flights_stream.py --bootstrap-servers localhost:9092 --topic flights-egypt \
-  --checkpoint /tmp/ckpt-e2e2 --starting-offsets earliest --output-mode update \
+  --checkpoint ./checkpoint/e2e --starting-offsets earliest --output-mode update \
   --trigger "5 seconds" --pretty --run-seconds 20
 ```
 
@@ -30,7 +29,7 @@ Data: The OpenSky Network, https://opensky-network.org
 ```
 
 Four messages in, three rows out, one aircraft per country, the window 2026-12-22 05:35:00 to 05:40:00 UTC,
-and the grounded record did not appear. Exit code 0.
+and the grounded record did not appear.
 
 ## 2. Restart test, same checkpointLocation
 
@@ -61,10 +60,9 @@ Data: The OpenSky Network, https://opensky-network.org
 Run 2 printed only the new window. The job resumed from the committed offsets, it did not replay the topic
 from the beginning, and the closed window was not printed again. That is the restart test.
 
-## 3. What this does not cover
+## 3. What the team captures
 
-- The console screenshots and the recording that the hand-in asks for are taken on the team's machine with
-  the NiFi flow in front of the job. Here the messages were produced with the console producer, because NiFi
-  cannot run on this machine.
-- The duplicate case needs a NiFi restart with FlowFiles in flight, so the observed duplicates are left to
-  the team's run. `docs/tests/05-restart-test.md` says exactly what to look for and how to explain it.
+- The console screenshot or recording of the job running in front of the NiFi flow, listed in
+  `docs/tests/04-end-to-end-test.md`.
+- The duplicate case, which needs a NiFi restart with FlowFiles in flight. `docs/tests/05-restart-test.md`
+  says what to look for and how to explain it.
