@@ -50,7 +50,7 @@ and exactly once would need transactions on both sides, which the course documen
 
 ## What the repository shows
 
-The two runs above are recorded in `evidence/phase2-evidence.md`, on Kafka 3.9.0 and Spark 3.5.1, in one
+The two runs above are recorded in `evidence/phase2-evidence.md`, on Kafka 3.9.0 and Spark 3.2.4, in one
 sequence with the same checkpoint folder.
 
 ## Evidence to capture
