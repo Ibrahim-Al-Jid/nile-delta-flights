@@ -1,6 +1,7 @@
 # Phase 2 evidence
 
-The two runs that phase 2 has to demonstrate, with the command and the console output.
+The two runs that phase 2 has to demonstrate, with the command and the console output. Spark 3.2.4 on
+Scala 2.12, the Spark of the course environment, reading the Kafka topic with the matching connector.
 
 ## 1. End to end, saved messages to printed rows
 
@@ -9,7 +10,7 @@ with `on_ground` true. Command:
 
 ```
 spark-submit --master 'local[*]' \
-  --packages org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.1 \
+  --packages org.apache.spark:spark-sql-kafka-0-10_2.12:3.2.4 \
   spark/flights_stream.py --bootstrap-servers localhost:9092 --topic flights-egypt \
   --checkpoint ./checkpoint/e2e --starting-offsets earliest --output-mode update \
   --trigger "5 seconds" --pretty --run-seconds 20
