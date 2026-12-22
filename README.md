@@ -25,7 +25,13 @@ data/fallback/                 the saved real response, with its URL and capture
 data/test-fixtures/            hand built records for the filter test, labelled as hand built
 tests/filter_rules.py          the filter rules in Python, the same rules as the NiFi expression
 tests/test_filter_rules.py     14 tests over the saved response, the fixture and the edge cases
-docs/tests/                    the source, filter and Kafka tests, step by step
+docs/tests/                    the six tests, step by step, with the screenshots each one needs
+docs/run-order.md              the order to run everything in
+docs/evidence-pack.md          the hand-in list mapped to files, present or to produce
+docs/cover-sheet.md            what goes on the course cover sheet
+docs/presentation/             the deck, .pptx and .pdf
+docs/spark-job.md              why the Spark job is built the way it is
+scripts/run-spark.sh           the spark-submit line with --packages and safe defaults
 spark/flights_stream.py        the PySpark Structured Streaming job
 evidence/                      what was run, where, with which versions
 ```
@@ -50,6 +56,10 @@ evidence/                      what was run, where, with which versions
    ```
 5. **Run the Spark job.** From the repository root:
    ```
+   ./scripts/run-spark.sh
+   ```
+   which is the same as:
+   ```
    spark-submit --master 'local[*]' \
      --packages org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.1 \
      spark/flights_stream.py --starting-offsets earliest --output-mode update --pretty
@@ -59,7 +69,7 @@ evidence/                      what was run, where, with which versions
    course document describes; `update` prints partial windows as they change and is easier to show.
 6. **Offline demo.** Stop `InvokeHTTP`, start `GetFile` with the saved response in its input folder. Nothing
    after `SplitJson` changes.
-7. **Tests.** `docs/tests/01-source-test.md`, `02-filter-test.md` and `03-kafka-test.md`, and
+7. **Tests.** `docs/tests/01-source-test.md` to `05-restart-test.md`, and
    `cd tests && python3 -m unittest discover -s . -v` for the filter rules.
 
 ## What has been verified, and what you run yourself
@@ -69,7 +79,8 @@ evidence/                      what was run, where, with which versions
 | The OpenSky call and the saved response | run for real on 2026-12-22, body saved unchanged |
 | The filter rules and their tests | run for real, 14 tests, output in `evidence/` |
 | The Kafka topic, the producer and the consumer | run for real on Kafka 3.9.0, output in `evidence/` |
-| The Spark job end to end over the topic | run for real on Spark 3.5.1, recorded in the phase 2 evidence |
+| The Spark job end to end over the topic | run for real on Spark 3.5.1, four messages in and three rows out, output in `evidence/phase2-evidence.md` |
+| The restart test, same checkpoint | run for real: the second start printed only the new window |
 | The NiFi template | written against the NiFi template format and checked structurally, **not imported here**: NiFi 1.28.1 needs JDK 21 and about 2 GB, the build machine has JDK 11 and 1 GB |
 | Canvas, queue and controller service screenshots | **not produced here**: they need a running NiFi, the exact screenshots are listed in `docs/tests/` |
 
