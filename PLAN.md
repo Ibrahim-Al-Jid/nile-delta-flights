@@ -119,9 +119,10 @@ how many were kept and how many were dropped.
    - `EvaluateJsonPath` (second one, after the split): `Destination` flowfile-attribute, `Return Type`
      auto, properties `origin_country` = `$[2]`, `altitude_m` = `$[7]`, `on_ground` = `$[8]`,
      `velocity_ms` = `$[9]`.
-   - `RouteOnAttribute` with three rules: `keep` =
-     `${on_ground:equals('false'):and(${altitude_m:isEmpty():not()}):and(${velocity_ms:isEmpty():not()}):and(${origin_country:isEmpty():not()})}`,
-     and a `drop` relationship for everything else. The `drop` path goes to `LogAttribute`, not to Kafka.
+   - `RouteOnAttribute` with one rule, `keep` =
+     `${on_ground:equals('false'):and(${altitude_m:isEmpty():not()}):and(${velocity_ms:isEmpty():not()}):and(${origin_country:isEmpty():not()})}`.
+     The processor routes by property name, so a record that fails the rule leaves through the `unmatched`
+     relationship. That path goes to `LogAttribute`, not to Kafka, which is where the dropped count is read.
    - `AttributesToJSON`: `Attributes List` = `origin_country,altitude_m,velocity_ms,on_ground,snapshot_time`,
      `Destination` flowfile-content. Add one more attribute `source` with the value `opensky` in an
      `UpdateAttribute` before this processor, so every published message says where it came from.
