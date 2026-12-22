@@ -12,7 +12,7 @@ Two samples, because one of them cannot cover both cases on its own:
 
 | Sample | Records | Kept | Dropped | Why |
 | --- | --- | --- | --- | --- |
-| `data/fallback/opensky-states-20261222T054807Z.json`, a real capture | 3 | 3 | 0 | nothing in the box was on the ground at 05:35:44Z |
+| `data/fallback/opensky-states-sample.json`, a real capture | 3 | 3 | 0 | nothing in the box was on the ground at 05:35:44Z |
 | `data/test-fixtures/mixed-snapshot.json`, hand built and labelled as such | 4 | 2 | 2 | one aircraft on the ground, one with a null altitude |
 
 The real capture is the honest answer to "what does the live box look like", and it is also the case where no
@@ -39,13 +39,12 @@ contain.
 | mixed fixture only | 2 | 2 |
 | both files in the folder, one pass | 5 | 2 |
 
-## What was run on the build machine
+## What the repository shows
 
-`tests/filter_rules.py` and `tests/test_filter_rules.py` implement the same rules and are runnable without
-NiFi. The full output is in `evidence/2026-12-22-filter-test/unittest.txt`: 14 tests, all passing, covering
-the real capture, the mixed fixture, an all-on-the-ground snapshot, the string `"false"` that NiFi holds,
-a blank country, a null velocity and a response with `states` null. The canvas counts are still produced on
-the team's machine, because NiFi did not run here.
+`tests/filter_rules.py` and `tests/test_filter_rules.py` implement the same rules and run without NiFi.
+The output is in `evidence/phase1-evidence.md`: 14 tests, all passing, covering the saved response, the
+mixed fixture, an all-on-the-ground snapshot, the string `"false"` that NiFi holds, a blank country, a null
+velocity and a response with `states` null. The canvas counts are captured by the team with the flow running.
 
 ## Evidence to capture
 
