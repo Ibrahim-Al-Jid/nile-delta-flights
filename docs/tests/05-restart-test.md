@@ -48,10 +48,10 @@ A duplicate appears when a message is processed twice. Two things cause it here:
 The visible effect is a higher `aircraft` count in the window that was open. It is not a bug in the design,
 and exactly once would need transactions on both sides, which the course document does not require.
 
-## What was run on the build machine
+## What the repository shows
 
-The two runs above are real, from this machine, on Kafka 3.9.0 and Spark 3.5.1, in one sequence with the same
-checkpoint folder. Full output in `evidence/phase2-evidence.md`.
+The two runs above are recorded in `evidence/phase2-evidence.md`, on Kafka 3.9.0 and Spark 3.5.1, in one
+sequence with the same checkpoint folder.
 
 ## Evidence to capture
 

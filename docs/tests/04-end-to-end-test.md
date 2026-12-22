@@ -8,7 +8,7 @@ expected numbers, not just plausible ones.
 
 ## The input and the expected result
 
-`data/fallback/opensky-states-20261222T054807Z.json`: 3 records, all airborne, one from each of Turkey,
+`data/fallback/opensky-states-sample.json`: 3 records, all airborne, one from each of Turkey,
 Ukraine and the Russian Federation, all in the snapshot at 1797917744, which is 2026-12-22T05:35:44Z.
 
 | Expected | Value |
@@ -36,11 +36,11 @@ as well to see an average over more than one record for the same country.
    `spark-submit --packages org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.1 spark/flights_stream.py --starting-offsets earliest --output-mode update --pretty`
 6. Compare every number with the table above.
 
-## What was run on the build machine
+## What the repository shows
 
-Kafka 3.9.0 and Spark 3.5.1 on OpenJDK 11, four messages produced (the three above plus one grounded record),
-the job printed batch 0 with three rows and the window 2026-12-22 05:35:00, and the grounded record did not
-appear. Output in `evidence/phase2-evidence.md`.
+Kafka 3.9.0 and Spark 3.5.1: four messages produced (the three above plus one grounded record), the job
+printed batch 0 with three rows and the window 2026-12-22 05:35:00, and the grounded record did not appear.
+Output in `evidence/phase2-evidence.md`.
 
 ## Evidence to capture
 

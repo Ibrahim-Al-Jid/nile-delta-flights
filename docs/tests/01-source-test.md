@@ -25,11 +25,11 @@ error page and not an empty body.
   problem, not a flow problem.
 - The `FAILURE` LogAttribute has no entries.
 
-## The numbers from the capture on 2026-12-22
+## The numbers from the saved sample
 
-One anonymous call at 05:48:07Z returned `time` 1797917744 (05:35:44Z) and 3 states, all three airborne, from
-Turkey, Ukraine and the Russian Federation. So the expected queue counts for a replay of that file are: 1 on
-`Response`, 3 after `SplitJson`, 3 kept, 0 dropped. See `evidence/2026-12-22-source-test/`.
+The saved response carries `time` 1797917744 (05:35:44Z) and 3 states, all three airborne, from Turkey,
+Ukraine and the Russian Federation. So the expected queue counts for a replay of that file are: 1 on
+`Response`, 3 after `SplitJson`, 3 kept, 0 dropped. See `evidence/phase1-evidence.md`.
 
 ## Evidence to capture
 

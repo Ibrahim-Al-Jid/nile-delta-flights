@@ -6,7 +6,7 @@
 #   OUT_DIR=/tmp/captures ./scripts/capture-fallback.sh
 #
 # The course document accepts either this or the NiFi InvokeHTTP to PutFile flow. Both save the same thing:
-# the unmodified body of one real response, with the URL and the capture time written next to it.
+# the unmodified body of one real response, with its URL and record counts written next to it.
 #
 # OpenSky anonymous allowance: 400 credits per day, this bounding box costs 1 credit per call. Do not run
 # this in a loop.
@@ -15,8 +15,7 @@ set -euo pipefail
 
 URL="${URL:-https://opensky-network.org/api/states/all?lamin=29.5&lomin=30&lamax=32&lomax=33}"
 OUT_DIR="${OUT_DIR:-$(cd "$(dirname "$0")/.." && pwd)/data/fallback}"
-STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
-OUT_FILE="$OUT_DIR/opensky-states-$STAMP.json"
+OUT_FILE="$OUT_DIR/opensky-states-sample.json"
 USER_AGENT="${USER_AGENT:-nile-delta-flights-course-project/1.0 (student project)}"
 
 mkdir -p "$OUT_DIR"
@@ -53,4 +52,4 @@ print("countries      : %s" % ", ".join(sorted({state[2] for state in states if 
 PY
 
 echo
-echo "record the URL and the capture time in data/fallback/README.md before committing the file"
+echo "record the URL and the record counts in data/fallback/README.md before committing the file"

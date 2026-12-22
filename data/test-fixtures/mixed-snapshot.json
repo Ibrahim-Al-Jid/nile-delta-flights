@@ -1,5 +1,5 @@
 {
-  "_note": "Hand built fixture, not OpenSky data. Created for the filter test in docs/tests/02-filter-test.md. Two records are copies of real records from data/fallback/opensky-states-20261222T054807Z.json, edited to cover the drop rules: one with on_ground true, one with a null baro_altitude. Do not present this file as a real capture.",
+  "_note": "Hand built fixture, not OpenSky data. Created for the filter test in docs/tests/02-filter-test.md. Two records are copies of real records from data/fallback/opensky-states-sample.json, edited to cover the drop rules: one with on_ground true, one with a null baro_altitude. Do not present this file as a real capture.",
   "time": 1797917744,
   "states": [
     [

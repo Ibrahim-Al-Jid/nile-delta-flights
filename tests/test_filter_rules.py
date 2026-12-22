@@ -11,7 +11,7 @@ import filter_rules as rules
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-FALLBACK = os.path.join(ROOT, "data", "fallback", "opensky-states-20261222T054807Z.json")
+FALLBACK = os.path.join(ROOT, "data", "fallback", "opensky-states-sample.json")
 MIXED = os.path.join(ROOT, "data", "test-fixtures", "mixed-snapshot.json")
 
 
@@ -21,7 +21,7 @@ def load(path):
 
 
 class RealSnapshotTest(unittest.TestCase):
-    """The saved response from the live API, captured 2026-12-22T05:48:07Z."""
+    """The saved response from the live API."""
 
     def setUp(self):
         self.doc = load(FALLBACK)

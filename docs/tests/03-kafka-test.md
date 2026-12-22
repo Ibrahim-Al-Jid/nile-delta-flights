@@ -49,12 +49,12 @@ Three lines, one per airborne record, in this shape:
 For the mixed fixture the expected result is two lines, and the grounded record and the null altitude record
 must not appear.
 
-## What was run on the build machine
+## What the repository shows
 
-Kafka 3.9.0 in KRaft mode, one broker, one partition, heap 256 MB, on OpenJDK 11: the topic was created,
-three records in the message shape above were published with the console producer, and the console consumer
-read back exactly three lines. Output in `evidence/2026-12-22-kafka-test/`. That folder also says what it does
-not prove, which is the NiFi publish side.
+Kafka 3.9.0 in KRaft mode, one broker, one partition: the topic was created, three records in the message
+shape above were published with the console producer, and the console consumer read back exactly three
+lines. The commands and their output are in `evidence/phase1-evidence.md`. That file also says what this
+does not prove, which is the NiFi publish side.
 
 ## Evidence to capture
 

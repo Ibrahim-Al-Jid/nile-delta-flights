@@ -5,8 +5,9 @@ NiFi 1.28.1, JDK 21 with `JAVA_HOME` set. The importable template is
 flow can be recreated on any machine and so every property value can be checked in review.
 
 Two paths live in one canvas. The live path starts at `InvokeHTTP`, the fallback path starts at `GetFile`, and
-they join at `SplitJson`. Nothing after `SplitJson` changes between them, which is the property the course
-document asks a fallback to have.
+they join at the `EvaluateJsonPath` that sets `snapshot_time`. Nothing after that point changes between them,
+which is the property the course document asks a fallback to have. Joining before the snapshot time matters: a
+replayed record must carry `snapshot_time` like a live one, or Spark has no event time to window on.
 
 ## Canvas layout
 
@@ -79,8 +80,7 @@ When `states` is null or missing, `SplitJson` produces nothing and sends the ori
 That relationship is connected to `FAILURE` so an empty response is visible instead of looking like a broken
 pipeline.
 
-Relationships: `split` goes to the second `EvaluateJsonPath` (and this is where `GetFile` also connects);
-`original` and `failure` go to `FAILURE`.
+Relationships: `split` goes to the second `EvaluateJsonPath`; `original` and `failure` go to `FAILURE`.
 
 ## 4. EvaluateJsonPath, the four fields of the card
 
@@ -193,8 +193,9 @@ message arrived is the console consumer, not another processor. `failure` goes t
 | Scheduling Strategy | Timer driven |
 
 `Keep Source File` is true so the same saved response can be replayed as often as the test needs. Point
-`Input Directory` at a folder outside the repository, copy `data/fallback/opensky-states-20261222T054807Z.json`
-into it, stop `InvokeHTTP`, start `GetFile`. Relationship `success` goes to `SplitJson`, `failure` to
+`Input Directory` at a folder outside the repository, copy `data/fallback/opensky-states-sample.json`
+into it, stop `InvokeHTTP`, start `GetFile`. Relationship `success` goes to the first `EvaluateJsonPath`,
+the one that sets `snapshot_time`, so the replayed records carry their event time; `failure` goes to
 `FAILURE`.
 
 ## 10 and 11. The two LogAttribute processors

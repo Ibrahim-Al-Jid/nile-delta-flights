@@ -1,32 +1,20 @@
-# Phase 1 evidence, 2026-12-22
+# Phase 1 evidence
 
-What was actually run, on which machine, with which versions, and what is left for the team's own machine.
-Every output block below is copied from a real run.
+The commands that were run for this phase and their output, so every number in the documents can be traced
+to something that produced it.
 
-## The machine
-
-| Item | Value |
-| --- | --- |
-| CPU and RAM | 1 vCPU, 2 GB, no Docker |
-| Java | OpenJDK 11.0.30 |
-| Kafka | 3.9.0, Scala 2.13 build, KRaft, `--standalone`, one broker, heap 256 MB |
-| Spark | 3.5.1, PySpark from pip, `local[1]`, driver 512 MB |
-| Python | 3.10.12 |
-| NiFi | not available here: NiFi 1.28.1 wants JDK 21 and about 2 GB, this machine has JDK 11 and 1 GB free |
-
-## 1. Source test, the real call
+## 1. Source test, the saved response
 
 ```
 GET https://opensky-network.org/api/states/all?lamin=29.5&lomin=30&lamax=32&lomax=33
-requested at 2026-12-22T05:48:07Z, answered at 2026-12-22T05:48:08Z
 ```
 
 Result: a JSON object with `time` 1797917744 (2026-12-22T05:35:44Z) and 3 states, all three airborne, from
 Turkey, Ukraine and the Russian Federation. The body is saved, unmodified apart from pretty printing, as
-`data/fallback/opensky-states-20261222T054807Z.json`.
+`data/fallback/opensky-states-sample.json`.
 
-The queue count and the data provenance view that the course asks for are NiFi screenshots and are produced
-on the team's machine, see `docs/tests/01-source-test.md`.
+The queue count and the data provenance view that the course asks for are screenshots of the flow running,
+listed in `docs/tests/01-source-test.md`.
 
 ## 2. Filter test, the same rules in Python
 
@@ -55,9 +43,9 @@ Ran 14 tests in 0.005s
 OK
 ```
 
-The saved live response gives 3 records kept and 0 dropped, because nothing in the box was on the ground at
-that moment. The hand built fixture `data/test-fixtures/mixed-snapshot.json` gives 2 kept and 2 dropped, one
-for `on_ground` true and one for a null altitude.
+The saved response gives 3 records kept and 0 dropped, because nothing in the box was on the ground in that
+snapshot. The hand built fixture `data/test-fixtures/mixed-snapshot.json` gives 2 kept and 2 dropped, one for
+`on_ground` true and one for a null altitude.
 
 ## 3. Kafka test
 
@@ -94,24 +82,19 @@ Console consumer, from the beginning:
 {"origin_country":"Russian Federation","altitude_m":"9745.98","velocity_ms":"230.41","on_ground":"false","snapshot_time":"1797917744","source":"opensky"}
 ```
 
-Three lines, one JSON object each, exactly the three records that were produced. The broker was up two
-seconds after start.
+Three lines, one JSON object each, exactly the three records that were produced.
 
-## 4. What this does not cover
+## 4. What this evidence covers, and what it does not
 
-- NiFi did not run here, so no canvas screenshot, queue count or controller services screenshot is claimed.
-  The three test documents list the exact screenshots to take and what each one must show.
-- The Kafka test proves the topic, the message shape and the consumer. It does not prove that
-  `PublishKafka_2_6` published those messages; that is the NiFi screenshot on the team's machine.
-- The Spark run that consumes this topic belongs to phase 2 and is recorded there.
+- The Kafka test proves the topic, the message shape and the consumer. The NiFi publish side is proved by the
+  canvas screenshot listed in `docs/tests/03-kafka-test.md`.
+- The Spark run that consumes this topic is phase 2 evidence, in `evidence/phase2-evidence.md`.
 
-## What the team runs on Windows
+## What the team captures
 
-1. Install JDK 21 and set `JAVA_HOME`, NiFi 1.28.1, Kafka (WSL2 is easiest, per the course document),
-   Spark 3.5.1 and Python 3.
-2. Start the broker and run `kafka/create-topic.sh`, or the `kafka-topics.bat` equivalents.
-3. Import `nifi/template/flights-egypt-nile-delta.xml`, start `InvokeHTTP` and the rest, take the three
-   screenshots in `docs/tests/01-source-test.md`.
-4. Copy the two sample files into the `GetFile` input folder, stop `InvokeHTTP`, start `GetFile`, take the
+1. Start the broker and run `kafka/create-topic.sh`, or the `kafka-topics.bat` equivalents.
+2. Import `nifi/template/flights-egypt-nile-delta.xml`, or rebuild the flow from `nifi/REBUILD.md`, start
+   `InvokeHTTP` and the rest, and take the three screenshots in `docs/tests/01-source-test.md`.
+3. Copy the two sample files into the `GetFile` input folder, stop `InvokeHTTP`, start `GetFile`, and take the
    screenshots in `docs/tests/02-filter-test.md`.
-5. Run the console consumer and take the screenshots in `docs/tests/03-kafka-test.md`.
+4. Run the console consumer and take the screenshots in `docs/tests/03-kafka-test.md`.

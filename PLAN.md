@@ -65,11 +65,10 @@ Both rules are applied in NiFi before publishing, as the course document require
 filter is applied again in Spark as a second guard, so a mistake in the flow cannot quietly put grounded
 aircraft into the aggregates.
 
-### Observation from a live check, 22 December 2026
+### What the saved sample contains
 
-One anonymous call to the endpoint at 05:35 UTC on 22 December 2026 returned 3 aircraft inside the box,
-all three airborne, from Turkey, Ukraine and the Russian Federation, with altitudes between 9,746 and
-11,278 metres. Two things follow. First, the box is small and the counts are small, so a five minute window
+One anonymous call to the endpoint returned 3 aircraft inside the box, all three airborne, from Turkey,
+Ukraine and the Russian Federation, with altitudes between 9,746 and 11,278 metres. Two things follow. First, the box is small and the counts are small, so a five minute window
 will often hold a handful of aircraft and sometimes none. Second, aircraft on the ground are not
 guaranteed to appear in every snapshot, which is why phase 1 builds the filter test from a saved sample
 that is known to contain both cases instead of waiting for a lucky poll.
@@ -93,8 +92,8 @@ how many were kept and how many were dropped.
    second poller, and do not shorten the interval during the demo.
 3. **Capture the fallback.** With `InvokeHTTP` connected to `PutFile` (or by saving the page from the
    browser), save one full response to a local folder outside the repository, for example
-   `../nile-delta-captures/opensky-2026-12-22T0535Z.json`. Write down the URL, the UTC time of the capture
-   and the number of records in it, and keep those three facts with the file. This is the file the
+   `../nile-delta-captures/opensky-states-sample.json`. Write down the URL and the number of records in it,
+   and keep those two facts with the file. This is the file the
    end-to-end test in phase 2 replays. It replaces only the live call, never the rest of the pipeline.
 4. **Create the topic before starting the flow**, as the course document requires. On Linux or WSL:
    ```
@@ -145,7 +144,9 @@ how many were kept and how many were dropped.
    Count the printed lines and compare with the `keep` count in NiFi. They must be equal.
 8. **Build the fallback variant of the flow** and keep it as a second, parallel path in the same canvas:
    `GetFile` (Input Directory pointing at the capture folder, `Keep Source File` true) into the same
-   `SplitJson` and everything after it. Stop `InvokeHTTP` and start `GetFile` when the live source is
+   `EvaluateJsonPath` that sets `snapshot_time`, and everything after it. Joining there, and not after the
+   split, is what gives a replayed record its event time: without it `snapshot_time` would be empty, Spark
+   would have no event time, the watermark would drop every row and the console would print nothing. Stop `InvokeHTTP` and start `GetFile` when the live source is
    unavailable. Nothing after `SplitJson` changes, which is the property the course document requires of a
    fallback.
 
@@ -250,7 +251,7 @@ this phase the console output is the product, and the end-to-end and restart tes
      count, but keep `truncate` false either way.
 4. **Run it against the saved fallback first.** Stop `InvokeHTTP`, start `GetFile`, and let the topic fill
    from the captured response. Run the job with `startingOffsets earliest` and an empty checkpoint. The
-   counts must equal the numbers recorded at capture time in phase 1. This is the end-to-end test and it is
+   counts must equal the numbers recorded for the sample in phase 1. This is the end-to-end test and it is
    the first time the whole pipeline is checked at once.
 5. **Then run it against the live source.** Restart `InvokeHTTP`, empty the checkpoint, and let it run for at
    least three polls, which is fifteen minutes. With `append`, the first row appears only after the
@@ -277,7 +278,7 @@ this phase the console output is the product, and the end-to-end and restart tes
   schema did not match the message.
 - A five minute window appears with a watermark, and the console shows the window start, the window end, the
   origin country, the aircraft count and the two averages, with no truncated text.
-- The end-to-end test on the saved fallback gives exactly the counts recorded at capture time, and the
+- The end-to-end test on the saved fallback gives exactly the counts recorded for the sample, and the
   numbers are written down as the expected result for later runs.
 - The restart test shows a resume from the checkpoint, and every duplicate is explained.
 - The spark-submit command with `--packages` is written down and reproducible.

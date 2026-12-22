@@ -1,0 +1,22 @@
+# Spark
+checkpoint/
+_checkpoint*/
+spark-warehouse/
+metastore_db/
+derby.log
+*.crc
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Local captures and recordings
+data/live/
+evidence/*.mp4
+evidence/*.mkv
+
+# OS
+.DS_Store
+Thumbs.db
