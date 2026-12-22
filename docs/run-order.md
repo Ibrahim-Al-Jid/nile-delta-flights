@@ -1,7 +1,8 @@
 # Run order
 
 The order that works, from a cold machine to a printed window. Each step says what it needs and what it
-proves.
+proves. On Windows, `scripts\start.cmd` does steps 1 to 6 and `scripts\stop.cmd` reverses them, with the
+manual parts printed at the end; the steps below are the same thing by hand.
 
 1. **Kafka.** Start the broker, then create the topic:
    `./kafka/create-topic.sh` with `KAFKA_HOME` set. Proves nothing yet; it is the prerequisite.
