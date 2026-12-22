@@ -66,9 +66,11 @@ evidence/                      the recorded outputs of the tests
    ```
    `earliest` replays the topic so the test is repeatable, `latest` reads only new data for the live demo.
    `append` prints a window only after the ten minute watermark has passed it, which is the behaviour the
-   course document describes; `update` prints partial windows as they change and is easier to show.
-6. **Offline demo.** Stop `InvokeHTTP`, start `GetFile` with the saved response in its input folder. Nothing
-   after `SplitJson` changes.
+   course document describes; `update` prints partial windows as they change and is easier to show. Spark 3.5.x
+   lists Java 8, 11 and 17 as supported runtimes, so when JDK 21 is the only JDK on the machine, start
+   `spark-submit` with `JAVA_HOME` pointing at a JDK 17, or add the `--add-opens` flags from `docs/spark-job.md`.
+6. **Offline demo.** Stop `InvokeHTTP`, start `GetFile` with the saved response in its input folder. It joins
+   the flow before the snapshot time is read, so nothing after that point changes.
 7. **Tests.** `docs/tests/01-source-test.md` to `05-restart-test.md`, and
    `cd tests && python3 -m unittest discover -s . -v` for the filter rules.
 
