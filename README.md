@@ -73,6 +73,47 @@ evidence/                      the recorded outputs of the tests
 7. **Tests.** `docs/tests/01-source-test.md` to `05-restart-test.md`, and
    `cd tests && python3 -m unittest discover -s . -v` for the filter rules.
 
+## Starting everything on Windows
+
+`scripts\start.cmd` starts the three components in the right order and with the right JDK each time. It is not
+required, the run order below is the same by hand, but it removes the two mistakes that cost the most time: a
+`JAVA_HOME` left on the wrong JDK, and a topic that does not exist yet.
+
+What it does, in order:
+
+1. Checks what it needs and prints what is missing instead of failing later: JDK 21, JDK 1.8, NiFi 1.28.1,
+   Kafka with its KRaft config, Spark 3.2.4, Python with pyspark 3.2.x, and `curl` for the wait loops.
+2. Starts the Kafka broker in KRaft mode, formatting the storage the first time, and waits until the broker
+   answers on `localhost:9092`.
+3. Creates the topic `flights-egypt` if it is not there, and prints the command it ran.
+4. Starts NiFi with `JAVA_HOME` on the JDK 21, waits for the UI, and opens the canvas in the browser.
+5. Starts the Spark job in its own window with `JAVA_HOME` on the JDK 1.8, using the `spark-submit` line with
+   the 3.2.4 connector, and a checkpoint folder that is fresh or reused by an argument.
+6. Prints the short list of things a person still has to do.
+
+`scripts\stop.cmd` stops the three in reverse order and says what it stopped. It matches the windows this
+project opened by their title, so it does not touch anything else.
+
+**The one-time setup the scripts assume.** The block at the top of `scripts\start.cmd` holds the paths:
+`NIFI_HOME`, `KAFKA_HOME`, `JDK21_HOME`, `JDK8_HOME`, `SPARK_HOME`, the Python command, and the checkpoint
+folder. Edit that block once per machine. Nothing else in the scripts needs editing.
+
+**What stays manual, and why.** Two steps cannot be scripted away honestly:
+
+- Importing `nifi/template/flights-egypt-nile-delta.xml` and pressing Start on the processors are actions in the
+  NiFi UI, and they are also part of what the course asks to be demonstrated, so they are done by hand the first
+  time. After that NiFi keeps the flow, so a restart only needs Start.
+- The screenshots and the recording are the evidence for the six tests. Taking them by hand is the point, so the
+  scripts print the list and leave it there.
+
+**How the scripts were checked.** They have not been run on Windows, and nothing here claims they were. What was
+checked: every command they call exists in the Kafka, NiFi and Spark 3.2.4 Windows layouts the course uses
+(`kafka-server-start.bat`, `kafka-storage.bat`, `kafka-topics.bat`, `kafka-broker-api-versions.bat`,
+`run-nifi.bat`, `spark-submit.cmd`), the connector coordinate matches the Spark version, the topic name and the
+bootstrap server match the rest of the repository, and every file they reference exists in it. The first run on
+a Windows machine is the real test, and the check step at the top is written to say exactly what is missing if
+something is not where the block says it is.
+
 ## What the repository contains, and what the team captures
 
 | Item | Status |
