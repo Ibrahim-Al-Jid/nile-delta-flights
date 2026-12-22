@@ -1,0 +1,1379 @@
+<?xml version='1.0' encoding='utf-8'?>
+<template encoding-version="1.2">
+    <description>Project 18, Flights over the Nile Delta: OpenSky states endpoint to NiFi to Kafka topic flights-egypt. Live path and fallback replay path in one canvas. Data: The OpenSky Network, https://opensky-network.org</description>
+    <groupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</groupId>
+    <name>Flights over the Nile Delta</name>
+    <snippet>
+        <processors>
+            <processor>
+                <id>5522bf68-553f-5450-1155-1b5a2c90a303</id>
+                <parentGroupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</parentGroupId>
+                <position>
+                    <x>0.0</x>
+                    <y>300.0</y>
+                </position>
+                <bundle>
+                    <artifact>nifi-standard-nar</artifact>
+                    <group>org.apache.nifi</group>
+                    <version>1.28.1</version>
+                </bundle>
+                <config>
+                    <bulletinLevel>WARN</bulletinLevel>
+                    <comments>Polls the OpenSky states endpoint for the bounding box of project 18 every 5 minutes. Data: The OpenSky Network, https://opensky-network.org . Research and non commercial use.</comments>
+                    <concurrentlySchedulableTaskCount>1</concurrentlySchedulableTaskCount>
+                    <executionNode>ALL</executionNode>
+                    <lossTolerant>false</lossTolerant>
+                    <penaltyDuration>30 sec</penaltyDuration>
+                    <properties>
+                        <entry>
+                            <key>HTTP Method</key>
+                            <value>GET</value>
+                        </entry>
+                        <entry>
+                            <key>Remote URL</key>
+                            <value>https://opensky-network.org/api/states/all?lamin=29.5&amp;lomin=30&amp;lamax=32&amp;lomax=33</value>
+                        </entry>
+                        <entry>
+                            <key>SSL Context Service</key>
+                            <value />
+                        </entry>
+                        <entry>
+                            <key>Connection Timeout</key>
+                            <value>30 secs</value>
+                        </entry>
+                        <entry>
+                            <key>Read Timeout</key>
+                            <value>30 secs</value>
+                        </entry>
+                        <entry>
+                            <key>Include Date Header</key>
+                            <value>true</value>
+                        </entry>
+                        <entry>
+                            <key>Follow Redirects</key>
+                            <value>true</value>
+                        </entry>
+                        <entry>
+                            <key>Attributes to Send</key>
+                            <value />
+                        </entry>
+                        <entry>
+                            <key>Basic Authentication Username</key>
+                            <value />
+                        </entry>
+                        <entry>
+                            <key>Basic Authentication Password</key>
+                            <value />
+                        </entry>
+                        <entry>
+                            <key>Proxy Configuration Service</key>
+                            <value />
+                        </entry>
+                        <entry>
+                            <key>Proxy Host</key>
+                            <value />
+                        </entry>
+                        <entry>
+                            <key>Proxy Port</key>
+                            <value />
+                        </entry>
+                        <entry>
+                            <key>Proxy Type</key>
+                            <value>http</value>
+                        </entry>
+                        <entry>
+                            <key>Proxy Username</key>
+                            <value />
+                        </entry>
+                        <entry>
+                            <key>Proxy Password</key>
+                            <value />
+                        </entry>
+                        <entry>
+                            <key>Put Response Body In Attribute</key>
+                            <value />
+                        </entry>
+                        <entry>
+                            <key>Max Length To Put In Attribute</key>
+                            <value>256</value>
+                        </entry>
+                        <entry>
+                            <key>Use Digest Authentication</key>
+                            <value>false</value>
+                        </entry>
+                        <entry>
+                            <key>Always Output Response</key>
+                            <value>false</value>
+                        </entry>
+                        <entry>
+                            <key>Add Response Headers to Request</key>
+                            <value>false</value>
+                        </entry>
+                        <entry>
+                            <key>Content-Type</key>
+                            <value />
+                        </entry>
+                        <entry>
+                            <key>send-message-body</key>
+                            <value>false</value>
+                        </entry>
+                        <entry>
+                            <key>Use Chunked Encoding</key>
+                            <value>false</value>
+                        </entry>
+                        <entry>
+                            <key>Penalize on "No Retry"</key>
+                            <value>false</value>
+                        </entry>
+                        <entry>
+                            <key>Request Digest Authentication</key>
+                            <value>false</value>
+                        </entry>
+                        <entry>
+                            <key>Use JVM Proxy Settings</key>
+                            <value>false</value>
+                        </entry>
+                    </properties>
+                    <runDurationMillis>0</runDurationMillis>
+                    <schedulingPeriod>300 sec</schedulingPeriod>
+                    <schedulingStrategy>TIMER_DRIVEN</schedulingStrategy>
+                    <yieldDuration>1 sec</yieldDuration>
+                </config>
+                <executionNodeRestricted>false</executionNodeRestricted>
+                <name>InvokeHTTP (live OpenSky source)</name>
+                <relationships>
+                    <relationship>
+                        <autoTerminate>false</autoTerminate>
+                        <name>Response</name>
+                    </relationship>
+                    <relationship>
+                        <autoTerminate>false</autoTerminate>
+                        <name>Original</name>
+                    </relationship>
+                    <relationship>
+                        <autoTerminate>false</autoTerminate>
+                        <name>Failure</name>
+                    </relationship>
+                    <relationship>
+                        <autoTerminate>false</autoTerminate>
+                        <name>Retry</name>
+                    </relationship>
+                    <relationship>
+                        <autoTerminate>false</autoTerminate>
+                        <name>No Retry</name>
+                    </relationship>
+                </relationships>
+                <state>STOPPED</state>
+                <style />
+                <type>org.apache.nifi.processors.standard.InvokeHTTP</type>
+            </processor>
+            <processor>
+                <id>97b46b1c-ea68-f401-f73b-02e36fc77323</id>
+                <parentGroupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</parentGroupId>
+                <position>
+                    <x>420.0</x>
+                    <y>300.0</y>
+                </position>
+                <bundle>
+                    <artifact>nifi-standard-nar</artifact>
+                    <group>org.apache.nifi</group>
+                    <version>1.28.1</version>
+                </bundle>
+                <config>
+                    <bulletinLevel>WARN</bulletinLevel>
+                    <comments>Runs before SplitJson so every split record carries the same event time.</comments>
+                    <concurrentlySchedulableTaskCount>1</concurrentlySchedulableTaskCount>
+                    <executionNode>ALL</executionNode>
+                    <lossTolerant>false</lossTolerant>
+                    <penaltyDuration>30 sec</penaltyDuration>
+                    <properties>
+                        <entry>
+                            <key>Destination</key>
+                            <value>flowfile-attribute</value>
+                        </entry>
+                        <entry>
+                            <key>Return Type</key>
+                            <value>auto</value>
+                        </entry>
+                        <entry>
+                            <key>Path Not Found Behavior</key>
+                            <value>ignore</value>
+                        </entry>
+                        <entry>
+                            <key>Null Value Representation</key>
+                            <value>empty string</value>
+                        </entry>
+                        <entry>
+                            <key>snapshot_time</key>
+                            <value>$.time</value>
+                        </entry>
+                    </properties>
+                    <runDurationMillis>0</runDurationMillis>
+                    <schedulingPeriod>0 sec</schedulingPeriod>
+                    <schedulingStrategy>TIMER_DRIVEN</schedulingStrategy>
+                    <yieldDuration>1 sec</yieldDuration>
+                </config>
+                <executionNodeRestricted>false</executionNodeRestricted>
+                <name>EvaluateJsonPath (snapshot_time from $.time)</name>
+                <relationships>
+                    <relationship>
+                        <autoTerminate>false</autoTerminate>
+                        <name>matched</name>
+                    </relationship>
+                    <relationship>
+                        <autoTerminate>false</autoTerminate>
+                        <name>unmatched</name>
+                    </relationship>
+                    <relationship>
+                        <autoTerminate>false</autoTerminate>
+                        <name>failure</name>
+                    </relationship>
+                </relationships>
+                <state>STOPPED</state>
+                <style />
+                <type>org.apache.nifi.processors.standard.EvaluateJsonPath</type>
+            </processor>
+            <processor>
+                <id>a5b13b28-087e-9062-949c-0b4a327d4035</id>
+                <parentGroupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</parentGroupId>
+                <position>
+                    <x>840.0</x>
+                    <y>300.0</y>
+                </position>
+                <bundle>
+                    <artifact>nifi-standard-nar</artifact>
+                    <group>org.apache.nifi</group>
+                    <version>1.28.1</version>
+                </bundle>
+                <config>
+                    <bulletinLevel>WARN</bulletinLevel>
+                    <comments>One FlowFile per aircraft state vector.</comments>
+                    <concurrentlySchedulableTaskCount>1</concurrentlySchedulableTaskCount>
+                    <executionNode>ALL</executionNode>
+                    <lossTolerant>false</lossTolerant>
+                    <penaltyDuration>30 sec</penaltyDuration>
+                    <properties>
+                        <entry>
+                            <key>JsonPath Expression</key>
+                            <value>$.states[*]</value>
+                        </entry>
+                        <entry>
+                            <key>Null Value Representation</key>
+                            <value>empty string</value>
+                        </entry>
+                    </properties>
+                    <runDurationMillis>0</runDurationMillis>
+                    <schedulingPeriod>0 sec</schedulingPeriod>
+                    <schedulingStrategy>TIMER_DRIVEN</schedulingStrategy>
+                    <yieldDuration>1 sec</yieldDuration>
+                </config>
+                <executionNodeRestricted>false</executionNodeRestricted>
+                <name>SplitJson ($.states[*])</name>
+                <relationships>
+                    <relationship>
+                        <autoTerminate>false</autoTerminate>
+                        <name>split</name>
+                    </relationship>
+                    <relationship>
+                        <autoTerminate>false</autoTerminate>
+                        <name>original</name>
+                    </relationship>
+                    <relationship>
+                        <autoTerminate>false</autoTerminate>
+                        <name>failure</name>
+                    </relationship>
+                </relationships>
+                <state>STOPPED</state>
+                <style />
+                <type>org.apache.nifi.processors.standard.SplitJson</type>
+            </processor>
+            <processor>
+                <id>a899347f-d9a3-7412-faa4-38f25a37c06a</id>
+                <parentGroupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</parentGroupId>
+                <position>
+                    <x>1260.0</x>
+                    <y>300.0</y>
+                </position>
+                <bundle>
+                    <artifact>nifi-standard-nar</artifact>
+                    <group>org.apache.nifi</group>
+                    <version>1.28.1</version>
+                </bundle>
+                <config>
+                    <bulletinLevel>WARN</bulletinLevel>
+                    <comments>The four positions of the state vector used by this project: 2 origin country, 7 baro altitude, 8 on_ground, 9 velocity.</comments>
+                    <concurrentlySchedulableTaskCount>1</concurrentlySchedulableTaskCount>
+                    <executionNode>ALL</executionNode>
+                    <lossTolerant>false</lossTolerant>
+                    <penaltyDuration>30 sec</penaltyDuration>
+                    <properties>
+                        <entry>
+                            <key>Destination</key>
+                            <value>flowfile-attribute</value>
+                        </entry>
+                        <entry>
+                            <key>Return Type</key>
+                            <value>auto</value>
+                        </entry>
+                        <entry>
+                            <key>Path Not Found Behavior</key>
+                            <value>ignore</value>
+                        </entry>
+                        <entry>
+                            <key>Null Value Representation</key>
+                            <value>empty string</value>
+                        </entry>
+                        <entry>
+                            <key>origin_country</key>
+                            <value>$[2]</value>
+                        </entry>
+                        <entry>
+                            <key>altitude_m</key>
+                            <value>$[7]</value>
+                        </entry>
+                        <entry>
+                            <key>on_ground</key>
+                            <value>$[8]</value>
+                        </entry>
+                        <entry>
+                            <key>velocity_ms</key>
+                            <value>$[9]</value>
+                        </entry>
+                    </properties>
+                    <runDurationMillis>0</runDurationMillis>
+                    <schedulingPeriod>0 sec</schedulingPeriod>
+                    <schedulingStrategy>TIMER_DRIVEN</schedulingStrategy>
+                    <yieldDuration>1 sec</yieldDuration>
+                </config>
+                <executionNodeRestricted>false</executionNodeRestricted>
+                <name>EvaluateJsonPath (country, altitude, on_ground, velocity)</name>
+                <relationships>
+                    <relationship>
+                        <autoTerminate>false</autoTerminate>
+                        <name>matched</name>
+                    </relationship>
+                    <relationship>
+                        <autoTerminate>false</autoTerminate>
+                        <name>unmatched</name>
+                    </relationship>
+                    <relationship>
+                        <autoTerminate>false</autoTerminate>
+                        <name>failure</name>
+                    </relationship>
+                </relationships>
+                <state>STOPPED</state>
+                <style />
+                <type>org.apache.nifi.processors.standard.EvaluateJsonPath</type>
+            </processor>
+            <processor>
+                <id>0c8b76fc-a27b-b91e-b6d6-79981a79bf4c</id>
+                <parentGroupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</parentGroupId>
+                <position>
+                    <x>1680.0</x>
+                    <y>300.0</y>
+                </position>
+                <bundle>
+                    <artifact>nifi-standard-nar</artifact>
+                    <group>org.apache.nifi</group>
+                    <version>1.28.1</version>
+                </bundle>
+                <config>
+                    <bulletinLevel>WARN</bulletinLevel>
+                    <comments>Travels into the Kafka message so every record says where it came from.</comments>
+                    <concurrentlySchedulableTaskCount>1</concurrentlySchedulableTaskCount>
+                    <executionNode>ALL</executionNode>
+                    <lossTolerant>false</lossTolerant>
+                    <penaltyDuration>30 sec</penaltyDuration>
+                    <properties>
+                        <entry>
+                            <key>source</key>
+                            <value>opensky</value>
+                        </entry>
+                    </properties>
+                    <runDurationMillis>0</runDurationMillis>
+                    <schedulingPeriod>0 sec</schedulingPeriod>
+                    <schedulingStrategy>TIMER_DRIVEN</schedulingStrategy>
+                    <yieldDuration>1 sec</yieldDuration>
+                </config>
+                <executionNodeRestricted>false</executionNodeRestricted>
+                <name>UpdateAttribute (source=opensky)</name>
+                <relationships>
+                    <relationship>
+                        <autoTerminate>false</autoTerminate>
+                        <name>success</name>
+                    </relationship>
+                </relationships>
+                <state>STOPPED</state>
+                <style />
+                <type>org.apache.nifi.processors.standard.UpdateAttribute</type>
+            </processor>
+            <processor>
+                <id>b0683bbe-2ecc-0747-c5db-4a9c897282af</id>
+                <parentGroupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</parentGroupId>
+                <position>
+                    <x>2100.0</x>
+                    <y>300.0</y>
+                </position>
+                <bundle>
+                    <artifact>nifi-standard-nar</artifact>
+                    <group>org.apache.nifi</group>
+                    <version>1.28.1</version>
+                </bundle>
+                <config>
+                    <bulletinLevel>WARN</bulletinLevel>
+                    <comments>The card rule is on_ground equals false. The three extra checks drop records that cannot feed an average or a group. Records that fail any rule leave through unmatched.</comments>
+                    <concurrentlySchedulableTaskCount>1</concurrentlySchedulableTaskCount>
+                    <executionNode>ALL</executionNode>
+                    <lossTolerant>false</lossTolerant>
+                    <penaltyDuration>30 sec</penaltyDuration>
+                    <properties>
+                        <entry>
+                            <key>Routing Strategy</key>
+                            <value>Route to Property name</value>
+                        </entry>
+                        <entry>
+                            <key>keep</key>
+                            <value>${on_ground:equals('false'):and(${altitude_m:isEmpty():not()}):and(${velocity_ms:isEmpty():not()}):and(${origin_country:isEmpty():not()})}</value>
+                        </entry>
+                    </properties>
+                    <runDurationMillis>0</runDurationMillis>
+                    <schedulingPeriod>0 sec</schedulingPeriod>
+                    <schedulingStrategy>TIMER_DRIVEN</schedulingStrategy>
+                    <yieldDuration>1 sec</yieldDuration>
+                </config>
+                <executionNodeRestricted>false</executionNodeRestricted>
+                <name>RouteOnAttribute (keep airborne records)</name>
+                <relationships>
+                    <relationship>
+                        <autoTerminate>false</autoTerminate>
+                        <name>unmatched</name>
+                    </relationship>
+                    <relationship>
+                        <autoTerminate>false</autoTerminate>
+                        <name>keep</name>
+                    </relationship>
+                </relationships>
+                <state>STOPPED</state>
+                <style />
+                <type>org.apache.nifi.processors.standard.RouteOnAttribute</type>
+            </processor>
+            <processor>
+                <id>52807964-a17a-0f81-fc63-c23c00b70491</id>
+                <parentGroupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</parentGroupId>
+                <position>
+                    <x>2520.0</x>
+                    <y>200.0</y>
+                </position>
+                <bundle>
+                    <artifact>nifi-standard-nar</artifact>
+                    <group>org.apache.nifi</group>
+                    <version>1.28.1</version>
+                </bundle>
+                <config>
+                    <bulletinLevel>WARN</bulletinLevel>
+                    <comments>Writes the six attributes as a JSON object into the FlowFile content. Values are written as JSON strings, which is why the Spark schema reads them as strings and casts.</comments>
+                    <concurrentlySchedulableTaskCount>1</concurrentlySchedulableTaskCount>
+                    <executionNode>ALL</executionNode>
+                    <lossTolerant>false</lossTolerant>
+                    <penaltyDuration>30 sec</penaltyDuration>
+                    <properties>
+                        <entry>
+                            <key>Attributes List</key>
+                            <value>origin_country,altitude_m,velocity_ms,on_ground,snapshot_time,source</value>
+                        </entry>
+                        <entry>
+                            <key>Attributes Regular Expression</key>
+                            <value />
+                        </entry>
+                        <entry>
+                            <key>Destination</key>
+                            <value>flowfile-content</value>
+                        </entry>
+                        <entry>
+                            <key>Include Core Attributes</key>
+                            <value>false</value>
+                        </entry>
+                        <entry>
+                            <key>Null Value</key>
+                            <value>false</value>
+                        </entry>
+                        <entry>
+                            <key>Decimal Format</key>
+                            <value />
+                        </entry>
+                    </properties>
+                    <runDurationMillis>0</runDurationMillis>
+                    <schedulingPeriod>0 sec</schedulingPeriod>
+                    <schedulingStrategy>TIMER_DRIVEN</schedulingStrategy>
+                    <yieldDuration>1 sec</yieldDuration>
+                </config>
+                <executionNodeRestricted>false</executionNodeRestricted>
+                <name>AttributesToJSON (one JSON record per message)</name>
+                <relationships>
+                    <relationship>
+                        <autoTerminate>false</autoTerminate>
+                        <name>success</name>
+                    </relationship>
+                    <relationship>
+                        <autoTerminate>false</autoTerminate>
+                        <name>failure</name>
+                    </relationship>
+                </relationships>
+                <state>STOPPED</state>
+                <style />
+                <type>org.apache.nifi.processors.standard.AttributesToJSON</type>
+            </processor>
+            <processor>
+                <id>f37a18ea-1fab-ddde-632e-b3305c7f9361</id>
+                <parentGroupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</parentGroupId>
+                <position>
+                    <x>2940.0</x>
+                    <y>200.0</y>
+                </position>
+                <bundle>
+                    <artifact>nifi-standard-nar</artifact>
+                    <group>org.apache.nifi</group>
+                    <version>1.28.1</version>
+                </bundle>
+                <config>
+                    <bulletinLevel>WARN</bulletinLevel>
+                    <comments>One JSON record per Kafka message to flights-egypt.</comments>
+                    <concurrentlySchedulableTaskCount>1</concurrentlySchedulableTaskCount>
+                    <executionNode>ALL</executionNode>
+                    <lossTolerant>false</lossTolerant>
+                    <penaltyDuration>30 sec</penaltyDuration>
+                    <properties>
+                        <entry>
+                            <key>Kafka Brokers</key>
+                            <value>localhost:9092</value>
+                        </entry>
+                        <entry>
+                            <key>Topic Name</key>
+                            <value>flights-egypt</value>
+                        </entry>
+                        <entry>
+                            <key>Delivery Guarantee</key>
+                            <value>Guarantee Single Node Delivery</value>
+                        </entry>
+                        <entry>
+                            <key>Use Transactions</key>
+                            <value>false</value>
+                        </entry>
+                        <entry>
+                            <key>Kafka Key</key>
+                            <value />
+                        </entry>
+                        <entry>
+                            <key>Max Request Size</key>
+                            <value>1 MB</value>
+                        </entry>
+                        <entry>
+                            <key>Acknowledgment Wait Time</key>
+                            <value>10 secs</value>
+                        </entry>
+                        <entry>
+                            <key>Max Metadata Wait Time</key>
+                            <value>5 secs</value>
+                        </entry>
+                        <entry>
+                            <key>Partition Strategy</key>
+                            <value>Default</value>
+                        </entry>
+                        <entry>
+                            <key>Compression Type</key>
+                            <value>none</value>
+                        </entry>
+                        <entry>
+                            <key>Message Header Encoding</key>
+                            <value>UTF-8</value>
+                        </entry>
+                    </properties>
+                    <runDurationMillis>0</runDurationMillis>
+                    <schedulingPeriod>0 sec</schedulingPeriod>
+                    <schedulingStrategy>TIMER_DRIVEN</schedulingStrategy>
+                    <yieldDuration>1 sec</yieldDuration>
+                </config>
+                <executionNodeRestricted>false</executionNodeRestricted>
+                <name>PublishKafka_2_6 (flights-egypt)</name>
+                <relationships>
+                    <relationship>
+                        <autoTerminate>true</autoTerminate>
+                        <name>success</name>
+                    </relationship>
+                    <relationship>
+                        <autoTerminate>false</autoTerminate>
+                        <name>failure</name>
+                    </relationship>
+                </relationships>
+                <state>STOPPED</state>
+                <style />
+                <type>org.apache.nifi.processors.standard.PublishKafka_2_6</type>
+            </processor>
+            <processor>
+                <id>5594cd7d-c3a9-2d5e-da14-96168b59e0a2</id>
+                <parentGroupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</parentGroupId>
+                <position>
+                    <x>0.0</x>
+                    <y>560.0</y>
+                </position>
+                <bundle>
+                    <artifact>nifi-standard-nar</artifact>
+                    <group>org.apache.nifi</group>
+                    <version>1.28.1</version>
+                </bundle>
+                <config>
+                    <bulletinLevel>WARN</bulletinLevel>
+                    <comments>Replays a saved response from the capture folder into the same SplitJson. Point Input Directory at the folder that holds data/fallback/. Stop InvokeHTTP and start this processor when the live source is unavailable.</comments>
+                    <concurrentlySchedulableTaskCount>1</concurrentlySchedulableTaskCount>
+                    <executionNode>ALL</executionNode>
+                    <lossTolerant>false</lossTolerant>
+                    <penaltyDuration>30 sec</penaltyDuration>
+                    <properties>
+                        <entry>
+                            <key>Input Directory</key>
+                            <value>/data/nile-delta-captures</value>
+                        </entry>
+                        <entry>
+                            <key>File Filter</key>
+                            <value>[^\.].*</value>
+                        </entry>
+                        <entry>
+                            <key>Batch Size</key>
+                            <value>10</value>
+                        </entry>
+                        <entry>
+                            <key>Keep Source File</key>
+                            <value>true</value>
+                        </entry>
+                        <entry>
+                            <key>Recurse Subdirectories</key>
+                            <value>false</value>
+                        </entry>
+                        <entry>
+                            <key>Ignore Hidden Files</key>
+                            <value>true</value>
+                        </entry>
+                        <entry>
+                            <key>Polling Interval</key>
+                            <value>6 hours</value>
+                        </entry>
+                        <entry>
+                            <key>Minimum File Age</key>
+                            <value>0 sec</value>
+                        </entry>
+                        <entry>
+                            <key>Maximum File Age</key>
+                            <value />
+                        </entry>
+                        <entry>
+                            <key>Minimum File Size</key>
+                            <value>0 B</value>
+                        </entry>
+                        <entry>
+                            <key>Maximum File Size</key>
+                            <value />
+                        </entry>
+                    </properties>
+                    <runDurationMillis>0</runDurationMillis>
+                    <schedulingPeriod>0 sec</schedulingPeriod>
+                    <schedulingStrategy>TIMER_DRIVEN</schedulingStrategy>
+                    <yieldDuration>1 sec</yieldDuration>
+                </config>
+                <executionNodeRestricted>false</executionNodeRestricted>
+                <name>GetFile (fallback replay)</name>
+                <relationships>
+                    <relationship>
+                        <autoTerminate>false</autoTerminate>
+                        <name>success</name>
+                    </relationship>
+                    <relationship>
+                        <autoTerminate>false</autoTerminate>
+                        <name>failure</name>
+                    </relationship>
+                </relationships>
+                <state>STOPPED</state>
+                <style />
+                <type>org.apache.nifi.processors.standard.GetFile</type>
+            </processor>
+            <processor>
+                <id>be593a68-ca65-b13f-1685-c0839b5ccc74</id>
+                <parentGroupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</parentGroupId>
+                <position>
+                    <x>2520.0</x>
+                    <y>420.0</y>
+                </position>
+                <bundle>
+                    <artifact>nifi-standard-nar</artifact>
+                    <group>org.apache.nifi</group>
+                    <version>1.28.1</version>
+                </bundle>
+                <config>
+                    <bulletinLevel>WARN</bulletinLevel>
+                    <comments>Keeps the dropped records visible with their attributes, which is how the kept and dropped counts of the filter test are read.</comments>
+                    <concurrentlySchedulableTaskCount>1</concurrentlySchedulableTaskCount>
+                    <executionNode>ALL</executionNode>
+                    <lossTolerant>false</lossTolerant>
+                    <penaltyDuration>30 sec</penaltyDuration>
+                    <properties>
+                        <entry>
+                            <key>Log Level</key>
+                            <value>info</value>
+                        </entry>
+                        <entry>
+                            <key>Log Payload</key>
+                            <value>false</value>
+                        </entry>
+                        <entry>
+                            <key>Attributes to Log</key>
+                            <value />
+                        </entry>
+                        <entry>
+                            <key>Attributes to Log by Regular Expression</key>
+                            <value>.*</value>
+                        </entry>
+                        <entry>
+                            <key>Attributes to Ignore</key>
+                            <value />
+                        </entry>
+                        <entry>
+                            <key>Attributes to Ignore by Regular Expression</key>
+                            <value />
+                        </entry>
+                        <entry>
+                            <key>Log Prefix</key>
+                            <value>DROPPED</value>
+                        </entry>
+                        <entry>
+                            <key>Character Set</key>
+                            <value>UTF-8</value>
+                        </entry>
+                        <entry>
+                            <key>Log FlowFile Properties</key>
+                            <value>true</value>
+                        </entry>
+                    </properties>
+                    <runDurationMillis>0</runDurationMillis>
+                    <schedulingPeriod>0 sec</schedulingPeriod>
+                    <schedulingStrategy>TIMER_DRIVEN</schedulingStrategy>
+                    <yieldDuration>1 sec</yieldDuration>
+                </config>
+                <executionNodeRestricted>false</executionNodeRestricted>
+                <name>LogAttribute (dropped records)</name>
+                <relationships>
+                    <relationship>
+                        <autoTerminate>true</autoTerminate>
+                        <name>success</name>
+                    </relationship>
+                </relationships>
+                <state>STOPPED</state>
+                <style />
+                <type>org.apache.nifi.processors.standard.LogAttribute</type>
+            </processor>
+            <processor>
+                <id>672c346a-b0ac-2546-792b-2bd489a13488</id>
+                <parentGroupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</parentGroupId>
+                <position>
+                    <x>420.0</x>
+                    <y>620.0</y>
+                </position>
+                <bundle>
+                    <artifact>nifi-standard-nar</artifact>
+                    <group>org.apache.nifi</group>
+                    <version>1.28.1</version>
+                </bundle>
+                <config>
+                    <bulletinLevel>WARN</bulletinLevel>
+                    <comments>Every failure and unmatched relationship lands here, so an empty response or a malformed body is visible instead of silent.</comments>
+                    <concurrentlySchedulableTaskCount>1</concurrentlySchedulableTaskCount>
+                    <executionNode>ALL</executionNode>
+                    <lossTolerant>false</lossTolerant>
+                    <penaltyDuration>30 sec</penaltyDuration>
+                    <properties>
+                        <entry>
+                            <key>Log Level</key>
+                            <value>warn</value>
+                        </entry>
+                        <entry>
+                            <key>Log Payload</key>
+                            <value>true</value>
+                        </entry>
+                        <entry>
+                            <key>Attributes to Log</key>
+                            <value />
+                        </entry>
+                        <entry>
+                            <key>Attributes to Log by Regular Expression</key>
+                            <value>.*</value>
+                        </entry>
+                        <entry>
+                            <key>Attributes to Ignore</key>
+                            <value />
+                        </entry>
+                        <entry>
+                            <key>Attributes to Ignore by Regular Expression</key>
+                            <value />
+                        </entry>
+                        <entry>
+                            <key>Log Prefix</key>
+                            <value>FAILURE</value>
+                        </entry>
+                        <entry>
+                            <key>Character Set</key>
+                            <value>UTF-8</value>
+                        </entry>
+                        <entry>
+                            <key>Log FlowFile Properties</key>
+                            <value>true</value>
+                        </entry>
+                    </properties>
+                    <runDurationMillis>0</runDurationMillis>
+                    <schedulingPeriod>0 sec</schedulingPeriod>
+                    <schedulingStrategy>TIMER_DRIVEN</schedulingStrategy>
+                    <yieldDuration>1 sec</yieldDuration>
+                </config>
+                <executionNodeRestricted>false</executionNodeRestricted>
+                <name>LogAttribute (source, split and publish failures)</name>
+                <relationships>
+                    <relationship>
+                        <autoTerminate>true</autoTerminate>
+                        <name>success</name>
+                    </relationship>
+                </relationships>
+                <state>STOPPED</state>
+                <style />
+                <type>org.apache.nifi.processors.standard.LogAttribute</type>
+            </processor>
+        </processors>
+        <connections>
+            <connection>
+                <id>bb7f8279-3fd0-55e9-0c01-ac1192fadd13</id>
+                <parentGroupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</parentGroupId>
+                <source>
+                    <groupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</groupId>
+                    <id>5522bf68-553f-5450-1155-1b5a2c90a303</id>
+                    <type>PROCESSOR</type>
+                </source>
+                <destination>
+                    <groupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</groupId>
+                    <id>97b46b1c-ea68-f401-f73b-02e36fc77323</id>
+                    <type>PROCESSOR</type>
+                </destination>
+                <name>Response</name>
+                <labelIndex>1</labelIndex>
+                <zIndex>0</zIndex>
+                <backPressureDataSizeThreshold>1 GB</backPressureDataSizeThreshold>
+                <backPressureObjectThreshold>10000</backPressureObjectThreshold>
+                <flowFileExpiration>0 sec</flowFileExpiration>
+                <bendPoints />
+                <loadBalancePartitionAttribute />
+                <loadBalanceStatus>NOT_CONFIGURED</loadBalanceStatus>
+                <loadBalanceStrategy>DO_NOT_LOAD_BALANCE</loadBalanceStrategy>
+            </connection>
+            <connection>
+                <id>84c733ee-6716-4418-19ff-54835cece900</id>
+                <parentGroupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</parentGroupId>
+                <source>
+                    <groupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</groupId>
+                    <id>5522bf68-553f-5450-1155-1b5a2c90a303</id>
+                    <type>PROCESSOR</type>
+                </source>
+                <destination>
+                    <groupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</groupId>
+                    <id>672c346a-b0ac-2546-792b-2bd489a13488</id>
+                    <type>PROCESSOR</type>
+                </destination>
+                <name>Original</name>
+                <labelIndex>1</labelIndex>
+                <zIndex>1</zIndex>
+                <backPressureDataSizeThreshold>1 GB</backPressureDataSizeThreshold>
+                <backPressureObjectThreshold>10000</backPressureObjectThreshold>
+                <flowFileExpiration>0 sec</flowFileExpiration>
+                <bendPoints />
+                <loadBalancePartitionAttribute />
+                <loadBalanceStatus>NOT_CONFIGURED</loadBalanceStatus>
+                <loadBalanceStrategy>DO_NOT_LOAD_BALANCE</loadBalanceStrategy>
+            </connection>
+            <connection>
+                <id>512fdaf5-b0e0-fcb1-1049-fb8fd6def6e5</id>
+                <parentGroupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</parentGroupId>
+                <source>
+                    <groupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</groupId>
+                    <id>5522bf68-553f-5450-1155-1b5a2c90a303</id>
+                    <type>PROCESSOR</type>
+                </source>
+                <destination>
+                    <groupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</groupId>
+                    <id>672c346a-b0ac-2546-792b-2bd489a13488</id>
+                    <type>PROCESSOR</type>
+                </destination>
+                <name>Failure</name>
+                <labelIndex>1</labelIndex>
+                <zIndex>2</zIndex>
+                <backPressureDataSizeThreshold>1 GB</backPressureDataSizeThreshold>
+                <backPressureObjectThreshold>10000</backPressureObjectThreshold>
+                <flowFileExpiration>0 sec</flowFileExpiration>
+                <bendPoints />
+                <loadBalancePartitionAttribute />
+                <loadBalanceStatus>NOT_CONFIGURED</loadBalanceStatus>
+                <loadBalanceStrategy>DO_NOT_LOAD_BALANCE</loadBalanceStrategy>
+            </connection>
+            <connection>
+                <id>4587db6c-b1dc-3f95-28ff-e05658cab6c8</id>
+                <parentGroupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</parentGroupId>
+                <source>
+                    <groupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</groupId>
+                    <id>5522bf68-553f-5450-1155-1b5a2c90a303</id>
+                    <type>PROCESSOR</type>
+                </source>
+                <destination>
+                    <groupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</groupId>
+                    <id>672c346a-b0ac-2546-792b-2bd489a13488</id>
+                    <type>PROCESSOR</type>
+                </destination>
+                <name>No Retry</name>
+                <labelIndex>1</labelIndex>
+                <zIndex>3</zIndex>
+                <backPressureDataSizeThreshold>1 GB</backPressureDataSizeThreshold>
+                <backPressureObjectThreshold>10000</backPressureObjectThreshold>
+                <flowFileExpiration>0 sec</flowFileExpiration>
+                <bendPoints />
+                <loadBalancePartitionAttribute />
+                <loadBalanceStatus>NOT_CONFIGURED</loadBalanceStatus>
+                <loadBalanceStrategy>DO_NOT_LOAD_BALANCE</loadBalanceStrategy>
+            </connection>
+            <connection>
+                <id>d9009093-81e3-e422-8e8d-e5f273441b7a</id>
+                <parentGroupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</parentGroupId>
+                <source>
+                    <groupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</groupId>
+                    <id>5522bf68-553f-5450-1155-1b5a2c90a303</id>
+                    <type>PROCESSOR</type>
+                </source>
+                <destination>
+                    <groupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</groupId>
+                    <id>672c346a-b0ac-2546-792b-2bd489a13488</id>
+                    <type>PROCESSOR</type>
+                </destination>
+                <name>Retry</name>
+                <labelIndex>1</labelIndex>
+                <zIndex>4</zIndex>
+                <backPressureDataSizeThreshold>1 GB</backPressureDataSizeThreshold>
+                <backPressureObjectThreshold>10000</backPressureObjectThreshold>
+                <flowFileExpiration>0 sec</flowFileExpiration>
+                <bendPoints />
+                <loadBalancePartitionAttribute />
+                <loadBalanceStatus>NOT_CONFIGURED</loadBalanceStatus>
+                <loadBalanceStrategy>DO_NOT_LOAD_BALANCE</loadBalanceStrategy>
+            </connection>
+            <connection>
+                <id>cd664b3d-e35e-a6c9-719d-70fab7a40e08</id>
+                <parentGroupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</parentGroupId>
+                <source>
+                    <groupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</groupId>
+                    <id>97b46b1c-ea68-f401-f73b-02e36fc77323</id>
+                    <type>PROCESSOR</type>
+                </source>
+                <destination>
+                    <groupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</groupId>
+                    <id>a5b13b28-087e-9062-949c-0b4a327d4035</id>
+                    <type>PROCESSOR</type>
+                </destination>
+                <name>matched</name>
+                <labelIndex>1</labelIndex>
+                <zIndex>5</zIndex>
+                <backPressureDataSizeThreshold>1 GB</backPressureDataSizeThreshold>
+                <backPressureObjectThreshold>10000</backPressureObjectThreshold>
+                <flowFileExpiration>0 sec</flowFileExpiration>
+                <bendPoints />
+                <loadBalancePartitionAttribute />
+                <loadBalanceStatus>NOT_CONFIGURED</loadBalanceStatus>
+                <loadBalanceStrategy>DO_NOT_LOAD_BALANCE</loadBalanceStrategy>
+            </connection>
+            <connection>
+                <id>c6c228e1-f47a-544f-9451-abe5c0ab72d7</id>
+                <parentGroupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</parentGroupId>
+                <source>
+                    <groupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</groupId>
+                    <id>97b46b1c-ea68-f401-f73b-02e36fc77323</id>
+                    <type>PROCESSOR</type>
+                </source>
+                <destination>
+                    <groupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</groupId>
+                    <id>672c346a-b0ac-2546-792b-2bd489a13488</id>
+                    <type>PROCESSOR</type>
+                </destination>
+                <name>unmatched</name>
+                <labelIndex>1</labelIndex>
+                <zIndex>6</zIndex>
+                <backPressureDataSizeThreshold>1 GB</backPressureDataSizeThreshold>
+                <backPressureObjectThreshold>10000</backPressureObjectThreshold>
+                <flowFileExpiration>0 sec</flowFileExpiration>
+                <bendPoints />
+                <loadBalancePartitionAttribute />
+                <loadBalanceStatus>NOT_CONFIGURED</loadBalanceStatus>
+                <loadBalanceStrategy>DO_NOT_LOAD_BALANCE</loadBalanceStrategy>
+            </connection>
+            <connection>
+                <id>898718de-39cf-68f7-3f76-3805a4aa12df</id>
+                <parentGroupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</parentGroupId>
+                <source>
+                    <groupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</groupId>
+                    <id>97b46b1c-ea68-f401-f73b-02e36fc77323</id>
+                    <type>PROCESSOR</type>
+                </source>
+                <destination>
+                    <groupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</groupId>
+                    <id>672c346a-b0ac-2546-792b-2bd489a13488</id>
+                    <type>PROCESSOR</type>
+                </destination>
+                <name>failure</name>
+                <labelIndex>1</labelIndex>
+                <zIndex>7</zIndex>
+                <backPressureDataSizeThreshold>1 GB</backPressureDataSizeThreshold>
+                <backPressureObjectThreshold>10000</backPressureObjectThreshold>
+                <flowFileExpiration>0 sec</flowFileExpiration>
+                <bendPoints />
+                <loadBalancePartitionAttribute />
+                <loadBalanceStatus>NOT_CONFIGURED</loadBalanceStatus>
+                <loadBalanceStrategy>DO_NOT_LOAD_BALANCE</loadBalanceStrategy>
+            </connection>
+            <connection>
+                <id>344a079f-8966-f583-5319-4bf40ad0a41d</id>
+                <parentGroupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</parentGroupId>
+                <source>
+                    <groupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</groupId>
+                    <id>5594cd7d-c3a9-2d5e-da14-96168b59e0a2</id>
+                    <type>PROCESSOR</type>
+                </source>
+                <destination>
+                    <groupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</groupId>
+                    <id>a5b13b28-087e-9062-949c-0b4a327d4035</id>
+                    <type>PROCESSOR</type>
+                </destination>
+                <name>success</name>
+                <labelIndex>1</labelIndex>
+                <zIndex>8</zIndex>
+                <backPressureDataSizeThreshold>1 GB</backPressureDataSizeThreshold>
+                <backPressureObjectThreshold>10000</backPressureObjectThreshold>
+                <flowFileExpiration>0 sec</flowFileExpiration>
+                <bendPoints />
+                <loadBalancePartitionAttribute />
+                <loadBalanceStatus>NOT_CONFIGURED</loadBalanceStatus>
+                <loadBalanceStrategy>DO_NOT_LOAD_BALANCE</loadBalanceStrategy>
+            </connection>
+            <connection>
+                <id>a5b99bbe-13ae-02d6-ad05-69ae191e5bcc</id>
+                <parentGroupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</parentGroupId>
+                <source>
+                    <groupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</groupId>
+                    <id>5594cd7d-c3a9-2d5e-da14-96168b59e0a2</id>
+                    <type>PROCESSOR</type>
+                </source>
+                <destination>
+                    <groupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</groupId>
+                    <id>672c346a-b0ac-2546-792b-2bd489a13488</id>
+                    <type>PROCESSOR</type>
+                </destination>
+                <name>failure</name>
+                <labelIndex>1</labelIndex>
+                <zIndex>9</zIndex>
+                <backPressureDataSizeThreshold>1 GB</backPressureDataSizeThreshold>
+                <backPressureObjectThreshold>10000</backPressureObjectThreshold>
+                <flowFileExpiration>0 sec</flowFileExpiration>
+                <bendPoints />
+                <loadBalancePartitionAttribute />
+                <loadBalanceStatus>NOT_CONFIGURED</loadBalanceStatus>
+                <loadBalanceStrategy>DO_NOT_LOAD_BALANCE</loadBalanceStrategy>
+            </connection>
+            <connection>
+                <id>de4e592a-1d02-690a-6e12-ce8aedd1d833</id>
+                <parentGroupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</parentGroupId>
+                <source>
+                    <groupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</groupId>
+                    <id>a5b13b28-087e-9062-949c-0b4a327d4035</id>
+                    <type>PROCESSOR</type>
+                </source>
+                <destination>
+                    <groupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</groupId>
+                    <id>a899347f-d9a3-7412-faa4-38f25a37c06a</id>
+                    <type>PROCESSOR</type>
+                </destination>
+                <name>split</name>
+                <labelIndex>1</labelIndex>
+                <zIndex>10</zIndex>
+                <backPressureDataSizeThreshold>1 GB</backPressureDataSizeThreshold>
+                <backPressureObjectThreshold>10000</backPressureObjectThreshold>
+                <flowFileExpiration>0 sec</flowFileExpiration>
+                <bendPoints />
+                <loadBalancePartitionAttribute />
+                <loadBalanceStatus>NOT_CONFIGURED</loadBalanceStatus>
+                <loadBalanceStrategy>DO_NOT_LOAD_BALANCE</loadBalanceStrategy>
+            </connection>
+            <connection>
+                <id>26c62247-103d-d6d6-2209-cd10120459cf</id>
+                <parentGroupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</parentGroupId>
+                <source>
+                    <groupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</groupId>
+                    <id>a5b13b28-087e-9062-949c-0b4a327d4035</id>
+                    <type>PROCESSOR</type>
+                </source>
+                <destination>
+                    <groupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</groupId>
+                    <id>672c346a-b0ac-2546-792b-2bd489a13488</id>
+                    <type>PROCESSOR</type>
+                </destination>
+                <name>original</name>
+                <labelIndex>1</labelIndex>
+                <zIndex>11</zIndex>
+                <backPressureDataSizeThreshold>1 GB</backPressureDataSizeThreshold>
+                <backPressureObjectThreshold>10000</backPressureObjectThreshold>
+                <flowFileExpiration>0 sec</flowFileExpiration>
+                <bendPoints />
+                <loadBalancePartitionAttribute />
+                <loadBalanceStatus>NOT_CONFIGURED</loadBalanceStatus>
+                <loadBalanceStrategy>DO_NOT_LOAD_BALANCE</loadBalanceStrategy>
+            </connection>
+            <connection>
+                <id>48b2465a-a6ad-0453-5a37-dd9989d4cca6</id>
+                <parentGroupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</parentGroupId>
+                <source>
+                    <groupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</groupId>
+                    <id>a5b13b28-087e-9062-949c-0b4a327d4035</id>
+                    <type>PROCESSOR</type>
+                </source>
+                <destination>
+                    <groupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</groupId>
+                    <id>672c346a-b0ac-2546-792b-2bd489a13488</id>
+                    <type>PROCESSOR</type>
+                </destination>
+                <name>failure</name>
+                <labelIndex>1</labelIndex>
+                <zIndex>12</zIndex>
+                <backPressureDataSizeThreshold>1 GB</backPressureDataSizeThreshold>
+                <backPressureObjectThreshold>10000</backPressureObjectThreshold>
+                <flowFileExpiration>0 sec</flowFileExpiration>
+                <bendPoints />
+                <loadBalancePartitionAttribute />
+                <loadBalanceStatus>NOT_CONFIGURED</loadBalanceStatus>
+                <loadBalanceStrategy>DO_NOT_LOAD_BALANCE</loadBalanceStrategy>
+            </connection>
+            <connection>
+                <id>dea62a61-82f2-fda4-2b94-47cb1c88468d</id>
+                <parentGroupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</parentGroupId>
+                <source>
+                    <groupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</groupId>
+                    <id>a899347f-d9a3-7412-faa4-38f25a37c06a</id>
+                    <type>PROCESSOR</type>
+                </source>
+                <destination>
+                    <groupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</groupId>
+                    <id>0c8b76fc-a27b-b91e-b6d6-79981a79bf4c</id>
+                    <type>PROCESSOR</type>
+                </destination>
+                <name>matched</name>
+                <labelIndex>1</labelIndex>
+                <zIndex>13</zIndex>
+                <backPressureDataSizeThreshold>1 GB</backPressureDataSizeThreshold>
+                <backPressureObjectThreshold>10000</backPressureObjectThreshold>
+                <flowFileExpiration>0 sec</flowFileExpiration>
+                <bendPoints />
+                <loadBalancePartitionAttribute />
+                <loadBalanceStatus>NOT_CONFIGURED</loadBalanceStatus>
+                <loadBalanceStrategy>DO_NOT_LOAD_BALANCE</loadBalanceStrategy>
+            </connection>
+            <connection>
+                <id>b92c4179-3951-4393-990c-06602d74e1b0</id>
+                <parentGroupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</parentGroupId>
+                <source>
+                    <groupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</groupId>
+                    <id>a899347f-d9a3-7412-faa4-38f25a37c06a</id>
+                    <type>PROCESSOR</type>
+                </source>
+                <destination>
+                    <groupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</groupId>
+                    <id>672c346a-b0ac-2546-792b-2bd489a13488</id>
+                    <type>PROCESSOR</type>
+                </destination>
+                <name>unmatched</name>
+                <labelIndex>1</labelIndex>
+                <zIndex>14</zIndex>
+                <backPressureDataSizeThreshold>1 GB</backPressureDataSizeThreshold>
+                <backPressureObjectThreshold>10000</backPressureObjectThreshold>
+                <flowFileExpiration>0 sec</flowFileExpiration>
+                <bendPoints />
+                <loadBalancePartitionAttribute />
+                <loadBalanceStatus>NOT_CONFIGURED</loadBalanceStatus>
+                <loadBalanceStrategy>DO_NOT_LOAD_BALANCE</loadBalanceStrategy>
+            </connection>
+            <connection>
+                <id>fa1b4e1e-5cb2-b5ad-22ef-0f610e8faee0</id>
+                <parentGroupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</parentGroupId>
+                <source>
+                    <groupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</groupId>
+                    <id>a899347f-d9a3-7412-faa4-38f25a37c06a</id>
+                    <type>PROCESSOR</type>
+                </source>
+                <destination>
+                    <groupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</groupId>
+                    <id>672c346a-b0ac-2546-792b-2bd489a13488</id>
+                    <type>PROCESSOR</type>
+                </destination>
+                <name>failure</name>
+                <labelIndex>1</labelIndex>
+                <zIndex>15</zIndex>
+                <backPressureDataSizeThreshold>1 GB</backPressureDataSizeThreshold>
+                <backPressureObjectThreshold>10000</backPressureObjectThreshold>
+                <flowFileExpiration>0 sec</flowFileExpiration>
+                <bendPoints />
+                <loadBalancePartitionAttribute />
+                <loadBalanceStatus>NOT_CONFIGURED</loadBalanceStatus>
+                <loadBalanceStrategy>DO_NOT_LOAD_BALANCE</loadBalanceStrategy>
+            </connection>
+            <connection>
+                <id>7e808431-8820-7877-e677-1c01e97efd11</id>
+                <parentGroupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</parentGroupId>
+                <source>
+                    <groupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</groupId>
+                    <id>0c8b76fc-a27b-b91e-b6d6-79981a79bf4c</id>
+                    <type>PROCESSOR</type>
+                </source>
+                <destination>
+                    <groupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</groupId>
+                    <id>b0683bbe-2ecc-0747-c5db-4a9c897282af</id>
+                    <type>PROCESSOR</type>
+                </destination>
+                <name>success</name>
+                <labelIndex>1</labelIndex>
+                <zIndex>16</zIndex>
+                <backPressureDataSizeThreshold>1 GB</backPressureDataSizeThreshold>
+                <backPressureObjectThreshold>10000</backPressureObjectThreshold>
+                <flowFileExpiration>0 sec</flowFileExpiration>
+                <bendPoints />
+                <loadBalancePartitionAttribute />
+                <loadBalanceStatus>NOT_CONFIGURED</loadBalanceStatus>
+                <loadBalanceStrategy>DO_NOT_LOAD_BALANCE</loadBalanceStrategy>
+            </connection>
+            <connection>
+                <id>bb134c2f-7c89-143f-9005-a3f11fd4795b</id>
+                <parentGroupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</parentGroupId>
+                <source>
+                    <groupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</groupId>
+                    <id>b0683bbe-2ecc-0747-c5db-4a9c897282af</id>
+                    <type>PROCESSOR</type>
+                </source>
+                <destination>
+                    <groupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</groupId>
+                    <id>52807964-a17a-0f81-fc63-c23c00b70491</id>
+                    <type>PROCESSOR</type>
+                </destination>
+                <name>keep</name>
+                <labelIndex>1</labelIndex>
+                <zIndex>17</zIndex>
+                <backPressureDataSizeThreshold>1 GB</backPressureDataSizeThreshold>
+                <backPressureObjectThreshold>10000</backPressureObjectThreshold>
+                <flowFileExpiration>0 sec</flowFileExpiration>
+                <bendPoints />
+                <loadBalancePartitionAttribute />
+                <loadBalanceStatus>NOT_CONFIGURED</loadBalanceStatus>
+                <loadBalanceStrategy>DO_NOT_LOAD_BALANCE</loadBalanceStrategy>
+            </connection>
+            <connection>
+                <id>762cd51b-6e89-569f-a79c-893c67fe722a</id>
+                <parentGroupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</parentGroupId>
+                <source>
+                    <groupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</groupId>
+                    <id>b0683bbe-2ecc-0747-c5db-4a9c897282af</id>
+                    <type>PROCESSOR</type>
+                </source>
+                <destination>
+                    <groupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</groupId>
+                    <id>be593a68-ca65-b13f-1685-c0839b5ccc74</id>
+                    <type>PROCESSOR</type>
+                </destination>
+                <name>unmatched</name>
+                <labelIndex>1</labelIndex>
+                <zIndex>18</zIndex>
+                <backPressureDataSizeThreshold>1 GB</backPressureDataSizeThreshold>
+                <backPressureObjectThreshold>10000</backPressureObjectThreshold>
+                <flowFileExpiration>0 sec</flowFileExpiration>
+                <bendPoints />
+                <loadBalancePartitionAttribute />
+                <loadBalanceStatus>NOT_CONFIGURED</loadBalanceStatus>
+                <loadBalanceStrategy>DO_NOT_LOAD_BALANCE</loadBalanceStrategy>
+            </connection>
+            <connection>
+                <id>e0198223-648a-b1ec-ff8b-96650ff22987</id>
+                <parentGroupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</parentGroupId>
+                <source>
+                    <groupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</groupId>
+                    <id>52807964-a17a-0f81-fc63-c23c00b70491</id>
+                    <type>PROCESSOR</type>
+                </source>
+                <destination>
+                    <groupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</groupId>
+                    <id>f37a18ea-1fab-ddde-632e-b3305c7f9361</id>
+                    <type>PROCESSOR</type>
+                </destination>
+                <name>success</name>
+                <labelIndex>1</labelIndex>
+                <zIndex>19</zIndex>
+                <backPressureDataSizeThreshold>1 GB</backPressureDataSizeThreshold>
+                <backPressureObjectThreshold>10000</backPressureObjectThreshold>
+                <flowFileExpiration>0 sec</flowFileExpiration>
+                <bendPoints />
+                <loadBalancePartitionAttribute />
+                <loadBalanceStatus>NOT_CONFIGURED</loadBalanceStatus>
+                <loadBalanceStrategy>DO_NOT_LOAD_BALANCE</loadBalanceStrategy>
+            </connection>
+            <connection>
+                <id>95ebddbb-19f7-3c3d-a5ac-8eb9d409b2d8</id>
+                <parentGroupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</parentGroupId>
+                <source>
+                    <groupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</groupId>
+                    <id>52807964-a17a-0f81-fc63-c23c00b70491</id>
+                    <type>PROCESSOR</type>
+                </source>
+                <destination>
+                    <groupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</groupId>
+                    <id>672c346a-b0ac-2546-792b-2bd489a13488</id>
+                    <type>PROCESSOR</type>
+                </destination>
+                <name>failure</name>
+                <labelIndex>1</labelIndex>
+                <zIndex>20</zIndex>
+                <backPressureDataSizeThreshold>1 GB</backPressureDataSizeThreshold>
+                <backPressureObjectThreshold>10000</backPressureObjectThreshold>
+                <flowFileExpiration>0 sec</flowFileExpiration>
+                <bendPoints />
+                <loadBalancePartitionAttribute />
+                <loadBalanceStatus>NOT_CONFIGURED</loadBalanceStatus>
+                <loadBalanceStrategy>DO_NOT_LOAD_BALANCE</loadBalanceStrategy>
+            </connection>
+            <connection>
+                <id>d2499d67-dd60-44fd-9285-63932d316ec9</id>
+                <parentGroupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</parentGroupId>
+                <source>
+                    <groupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</groupId>
+                    <id>f37a18ea-1fab-ddde-632e-b3305c7f9361</id>
+                    <type>PROCESSOR</type>
+                </source>
+                <destination>
+                    <groupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</groupId>
+                    <id>672c346a-b0ac-2546-792b-2bd489a13488</id>
+                    <type>PROCESSOR</type>
+                </destination>
+                <name>failure</name>
+                <labelIndex>1</labelIndex>
+                <zIndex>21</zIndex>
+                <backPressureDataSizeThreshold>1 GB</backPressureDataSizeThreshold>
+                <backPressureObjectThreshold>10000</backPressureObjectThreshold>
+                <flowFileExpiration>0 sec</flowFileExpiration>
+                <bendPoints />
+                <loadBalancePartitionAttribute />
+                <loadBalanceStatus>NOT_CONFIGURED</loadBalanceStatus>
+                <loadBalanceStrategy>DO_NOT_LOAD_BALANCE</loadBalanceStrategy>
+            </connection>
+        </connections>
+    </snippet>
+    <timestamp>12/22/2026 07:55:00 EET</timestamp>
+</template>
