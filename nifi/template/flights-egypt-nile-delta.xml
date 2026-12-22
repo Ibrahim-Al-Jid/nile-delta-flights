@@ -623,7 +623,7 @@
                 </bundle>
                 <config>
                     <bulletinLevel>WARN</bulletinLevel>
-                    <comments>Replays a saved response from the capture folder into the same SplitJson. Point Input Directory at the folder that holds data/fallback/. Stop InvokeHTTP and start this processor when the live source is unavailable.</comments>
+                    <comments>Replays a saved response from the capture folder into the same EvaluateJsonPath that sets snapshot_time, so a replayed record carries its event time exactly like a live one. Point Input Directory at the folder that holds data/fallback/. Stop InvokeHTTP and start this processor when the live source is unavailable.</comments>
                     <concurrentlySchedulableTaskCount>1</concurrentlySchedulableTaskCount>
                     <executionNode>ALL</executionNode>
                     <lossTolerant>false</lossTolerant>
@@ -1038,7 +1038,7 @@
                 <loadBalanceStrategy>DO_NOT_LOAD_BALANCE</loadBalanceStrategy>
             </connection>
             <connection>
-                <id>344a079f-8966-f583-5319-4bf40ad0a41d</id>
+                <id>f148faac-97a4-d586-9f70-5de8e803dfb6</id>
                 <parentGroupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</parentGroupId>
                 <source>
                     <groupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</groupId>
@@ -1047,7 +1047,7 @@
                 </source>
                 <destination>
                     <groupId>b6dac20f-0de1-371b-6f09-f5650c5278c0</groupId>
-                    <id>a5b13b28-087e-9062-949c-0b4a327d4035</id>
+                    <id>97b46b1c-ea68-f401-f73b-02e36fc77323</id>
                     <type>PROCESSOR</type>
                 </destination>
                 <name>success</name>
